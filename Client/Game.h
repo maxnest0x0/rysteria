@@ -37,7 +37,8 @@ enum rr_game_menu
     rr_game_menu_settings,
     rr_game_menu_account,
     rr_game_menu_dev_squad_panel,
-    rr_game_menu_world_map
+    rr_game_menu_world_map,
+    rr_game_menu_changelog
 };
 
 enum rr_game_cursor

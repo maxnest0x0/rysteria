@@ -85,6 +85,7 @@ set(SRCS
     Ui/ScrollContainer.c
     Ui/TitleScreen/Account.c
     Ui/TitleScreen/BiomeButton.c
+    Ui/TitleScreen/Changelog.c
     Ui/TitleScreen/Crafting.c
     Ui/TitleScreen/DevSquadPanel.c
     Ui/TitleScreen/Discord.c

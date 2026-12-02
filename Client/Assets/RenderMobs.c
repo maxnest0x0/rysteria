@@ -27,6 +27,173 @@
 
 struct rr_renderer_spritesheet mob_sprites[rr_mob_id_max];
 struct rr_renderer_spritesheet friendly_mob_sprites[2];
+
+static void draw_voxel_block(struct rr_renderer *renderer, float x, float y,
+                             float width, float height, uint32_t color)
+{
+    rr_renderer_set_fill(renderer, color);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_fill_rect(renderer, x, y, width, height);
+}
+
+static void draw_world_voxel_mob(struct rr_renderer *renderer, uint8_t id,
+                                 float animation_tick)
+{
+    float bob = sinf(animation_tick) * 2;
+    switch (id)
+    {
+    case rr_mob_id_mossling:
+        draw_voxel_block(renderer, -15, 17 + bob, 12, 8, 0xff24452b);
+        draw_voxel_block(renderer, 3, 17 + bob, 12, 8, 0xff24452b);
+        draw_voxel_block(renderer, -22, -18 + bob, 44, 38, 0xff588c3b);
+        draw_voxel_block(renderer, -26, -25 + bob, 52, 9, 0xff8eb64b);
+        draw_voxel_block(renderer, -12, -6 + bob, 6, 8, 0xff202820);
+        draw_voxel_block(renderer, 6, -6 + bob, 6, 8, 0xff202820);
+        draw_voxel_block(renderer, -4, 9 + bob, 8, 4, 0xffd0e58c);
+        break;
+    case rr_mob_id_frostkin:
+        draw_voxel_block(renderer, -16, 16 + bob, 12, 9, 0xff526d9a);
+        draw_voxel_block(renderer, 4, 16 + bob, 12, 9, 0xff526d9a);
+        draw_voxel_block(renderer, -20, -17 + bob, 40, 35, 0xff80b8d5);
+        draw_voxel_block(renderer, -24, -27 + bob, 48, 12, 0xffd9f3f5);
+        draw_voxel_block(renderer, -11, -7 + bob, 6, 7, 0xff283a57);
+        draw_voxel_block(renderer, 5, -7 + bob, 6, 7, 0xff283a57);
+        draw_voxel_block(renderer, -5, 6 + bob, 10, 5, 0xffe6f4f4);
+        break;
+    case rr_mob_id_dune_scuttler:
+        draw_voxel_block(renderer, -29, -2 + bob, 10, 6, 0xff79542e);
+        draw_voxel_block(renderer, 19, -2 + bob, 10, 6, 0xff79542e);
+        draw_voxel_block(renderer, -22, 10 + bob, 8, 13, 0xff79542e);
+        draw_voxel_block(renderer, 14, 10 + bob, 8, 13, 0xff79542e);
+        draw_voxel_block(renderer, -22, -12 + bob, 44, 24, 0xffc28c45);
+        draw_voxel_block(renderer, -14, -23 + bob, 28, 12, 0xffe0b768);
+        draw_voxel_block(renderer, -10, -18 + bob, 5, 6, 0xff432e24);
+        draw_voxel_block(renderer, 5, -18 + bob, 5, 6, 0xff432e24);
+        draw_voxel_block(renderer, -5, 3 + bob, 10, 5, 0xff68422d);
+        break;
+    case rr_mob_id_bloom_warden:
+        draw_voxel_block(renderer, -16, 16 + bob, 12, 9, 0xff31513b);
+        draw_voxel_block(renderer, 4, 16 + bob, 12, 9, 0xff31513b);
+        draw_voxel_block(renderer, -21, -17 + bob, 42, 35, 0xff39784a);
+        draw_voxel_block(renderer, -25, -25 + bob, 50, 9, 0xff67a84c);
+        draw_voxel_block(renderer, -13, -7 + bob, 7, 7, 0xffffe0a6);
+        draw_voxel_block(renderer, 6, -7 + bob, 7, 7, 0xffffe0a6);
+        draw_voxel_block(renderer, -4, 9 + bob, 8, 5, 0xff294c3a);
+        draw_voxel_block(renderer, -8, -34 + bob, 9, 9, 0xffe77783);
+        draw_voxel_block(renderer, 3, -34 + bob, 9, 9, 0xffe77783);
+        break;
+    case rr_mob_id_cinderling:
+        draw_voxel_block(renderer, -18, 15 + bob, 13, 10, 0xff512b36);
+        draw_voxel_block(renderer, 5, 15 + bob, 13, 10, 0xff512b36);
+        draw_voxel_block(renderer, -23, -18 + bob, 46, 37, 0xff923c35);
+        draw_voxel_block(renderer, -18, -27 + bob, 36, 10, 0xffd25332);
+        draw_voxel_block(renderer, -12, -7 + bob, 7, 8, 0xffffd063);
+        draw_voxel_block(renderer, 5, -7 + bob, 7, 8, 0xffffd063);
+        draw_voxel_block(renderer, -6, 5 + bob, 12, 11, 0xffffa43a);
+        break;
+    case rr_mob_id_prism_sentinel:
+        draw_voxel_block(renderer, -18, 17 + bob, 13, 8, 0xff43365f);
+        draw_voxel_block(renderer, 5, 17 + bob, 13, 8, 0xff43365f);
+        draw_voxel_block(renderer, -23, -20 + bob, 46, 39, 0xff6552a5);
+        draw_voxel_block(renderer, -16, -29 + bob, 32, 10, 0xff907de0);
+        draw_voxel_block(renderer, -13, -8 + bob, 8, 8, 0xff82edee);
+        draw_voxel_block(renderer, 5, -8 + bob, 8, 8, 0xff82edee);
+        draw_voxel_block(renderer, -5, 5 + bob, 10, 9, 0xff58c7d2);
+        break;
+    case rr_mob_id_star_golem:
+        draw_voxel_block(renderer, -20, 18 + bob, 14, 10, 0xff302848);
+        draw_voxel_block(renderer, 6, 18 + bob, 14, 10, 0xff302848);
+        draw_voxel_block(renderer, -27, -20 + bob, 54, 41, 0xff514271);
+        draw_voxel_block(renderer, -22, -31 + bob, 44, 12, 0xff76609a);
+        draw_voxel_block(renderer, -14, -9 + bob, 9, 9, 0xffffd96c);
+        draw_voxel_block(renderer, 5, -9 + bob, 9, 9, 0xffffd96c);
+        draw_voxel_block(renderer, -5, 7 + bob, 10, 7, 0xffc39df0);
+        draw_voxel_block(renderer, -5, -39 + bob, 10, 8, 0xffffd96c);
+        break;
+    case rr_mob_id_brambleback:
+        draw_voxel_block(renderer, -20, 14 + bob, 14, 11, 0xff394b2e);
+        draw_voxel_block(renderer, 6, 14 + bob, 14, 11, 0xff394b2e);
+        draw_voxel_block(renderer, -25, -14 + bob, 50, 31, 0xff526b37);
+        draw_voxel_block(renderer, -21, -25 + bob, 42, 12, 0xff748c42);
+        draw_voxel_block(renderer, -15, -3 + bob, 7, 7, 0xffffdc8c);
+        draw_voxel_block(renderer, 8, -3 + bob, 7, 7, 0xffffdc8c);
+        draw_voxel_block(renderer, -30, -23 + bob, 8, 12, 0xffa4aa69);
+        draw_voxel_block(renderer, 22, -23 + bob, 8, 12, 0xffa4aa69);
+        draw_voxel_block(renderer, -4, 9 + bob, 8, 5, 0xff303e2a);
+        break;
+    case rr_mob_id_mire_lantern:
+        draw_voxel_block(renderer, -18, 12 + bob, 36, 12, 0xff294c45);
+        draw_voxel_block(renderer, -13, -12 + bob, 26, 27, 0xff367d72);
+        draw_voxel_block(renderer, -8, -29 + bob, 16, 18, 0xff55a897);
+        draw_voxel_block(renderer, -15, -35 + bob, 30, 8, 0xff8bd1a2);
+        draw_voxel_block(renderer, -10, -27 + bob, 5, 7, 0xffffe889);
+        draw_voxel_block(renderer, 5, -27 + bob, 5, 7, 0xffffe889);
+        draw_voxel_block(renderer, -4, 4 + bob, 8, 5, 0xff20413e);
+        break;
+    case rr_mob_id_sandglass_burrower:
+        draw_voxel_block(renderer, -28, 4 + bob, 12, 7, 0xff765432);
+        draw_voxel_block(renderer, 16, 4 + bob, 12, 7, 0xff765432);
+        draw_voxel_block(renderer, -23, -12 + bob, 46, 22, 0xffb98a4f);
+        draw_voxel_block(renderer, -18, -24 + bob, 36, 13, 0xffd8b46c);
+        draw_voxel_block(renderer, -13, -19 + bob, 6, 7, 0xff382e2a);
+        draw_voxel_block(renderer, 7, -19 + bob, 6, 7, 0xff382e2a);
+        draw_voxel_block(renderer, -7, -5 + bob, 14, 9, 0xffe6c982);
+        draw_voxel_block(renderer, -16, 11 + bob, 9, 12, 0xff765432);
+        draw_voxel_block(renderer, 7, 11 + bob, 9, 12, 0xff765432);
+        break;
+    case rr_mob_id_ashen_drifter:
+        draw_voxel_block(renderer, -25, 16 + bob, 14, 8, 0xff43393a);
+        draw_voxel_block(renderer, 11, 16 + bob, 14, 8, 0xff43393a);
+        draw_voxel_block(renderer, -22, -18 + bob, 44, 36, 0xff514247);
+        draw_voxel_block(renderer, -17, -28 + bob, 34, 11, 0xff765052);
+        draw_voxel_block(renderer, -12, -8 + bob, 7, 8, 0xffffa35b);
+        draw_voxel_block(renderer, 5, -8 + bob, 7, 8, 0xffffa35b);
+        draw_voxel_block(renderer, -5, 5 + bob, 10, 9, 0xffbd5944);
+        draw_voxel_block(renderer, -32, 24 + bob, 16, 6, 0xff665355);
+        draw_voxel_block(renderer, 16, 24 + bob, 16, 6, 0xff665355);
+        break;
+    case rr_mob_id_cloud_hopper:
+        draw_voxel_block(renderer, -33, -5 + bob, 14, 16, 0xff8bc4d5);
+        draw_voxel_block(renderer, 19, -5 + bob, 14, 16, 0xff8bc4d5);
+        draw_voxel_block(renderer, -18, -16 + bob, 36, 34, 0xffa9dcec);
+        draw_voxel_block(renderer, -22, -27 + bob, 44, 12, 0xffe7f5f2);
+        draw_voxel_block(renderer, -12, -7 + bob, 6, 7, 0xff536c83);
+        draw_voxel_block(renderer, 6, -7 + bob, 6, 7, 0xff536c83);
+        draw_voxel_block(renderer, -5, 8 + bob, 10, 5, 0xff6fa4ba);
+        draw_voxel_block(renderer, -14, 17 + bob, 9, 7, 0xff7185a6);
+        draw_voxel_block(renderer, 5, 17 + bob, 9, 7, 0xff7185a6);
+        break;
+    default:
+        if (id >= rr_mob_id_sir_wobbletoes)
+        {
+            uint32_t seed = ((uint32_t)id + 1) * 2654435761u;
+            uint32_t body = 0xff000000 |
+                            (((0x60 + (seed & 0x7f)) & 0xff) << 16) |
+                            (((0x60 + ((seed >> 8) & 0x7f)) & 0xff) << 8) |
+                            (0x60 + ((seed >> 16) & 0x7f));
+            uint32_t accent = 0xff000000 | (~body & 0x00ffffff);
+            float width = 34 + (id % 4) * 4;
+            draw_voxel_block(renderer, -15, 15 + bob, 11, 10, accent);
+            draw_voxel_block(renderer, 4, 15 + bob, 11, 10, accent);
+            draw_voxel_block(renderer, -width / 2, -15 + bob, width, 31, body);
+            draw_voxel_block(renderer, -17, -29 + bob, 34, 15, accent);
+            draw_voxel_block(renderer, -11, -9 + bob, 6, 7, 0xff202020);
+            draw_voxel_block(renderer, 5, -9 + bob, 6, 7, 0xff202020);
+            draw_voxel_block(renderer, -5, 5 + bob, 10, 5, body);
+            if (id % 3 == 0)
+            {
+                draw_voxel_block(renderer, -26, -35 + bob, 10, 12, body);
+                draw_voxel_block(renderer, 16, -35 + bob, 10, 12, body);
+            }
+            else if (id % 3 == 1)
+                draw_voxel_block(renderer, -5, -39 + bob, 10, 11, accent);
+            else
+                draw_voxel_block(renderer, -24, -23 + bob, 8, 8, accent);
+        }
+        break;
+    }
+}
+
 void render_sprite(struct rr_renderer *renderer, uint8_t id, uint32_t pos,
                    uint8_t flags)
 {
@@ -59,6 +226,12 @@ void rr_renderer_draw_mob(struct rr_renderer *renderer, uint8_t id,
     struct rr_renderer_context_state state;
 
     rr_renderer_context_state_init(renderer, &original_state);
+    if (id >= rr_mob_id_mossling)
+    {
+        draw_world_voxel_mob(renderer, id, raw_animation_tick);
+        rr_renderer_context_state_free(renderer, &original_state);
+        return;
+    }
     // rr_renderer_rotate(renderer, M_PI / 2);
     /*
     function change(line) {

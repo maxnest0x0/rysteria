@@ -948,6 +948,70 @@ static void system_for_each(EntityIdx entity, void *simulation)
     case rr_mob_id_hornet:
         tick_ai_aggro_hornet(entity, this);
         break;
+    case rr_mob_id_mossling:
+    case rr_mob_id_frostkin:
+    case rr_mob_id_dune_scuttler:
+    case rr_mob_id_bloom_warden:
+    case rr_mob_id_cinderling:
+    case rr_mob_id_prism_sentinel:
+    case rr_mob_id_star_golem:
+    case rr_mob_id_brambleback:
+    case rr_mob_id_mire_lantern:
+    case rr_mob_id_sandglass_burrower:
+    case rr_mob_id_ashen_drifter:
+    case rr_mob_id_cloud_hopper:
+    case rr_mob_id_sir_wobbletoes:
+    case rr_mob_id_sneezasaurus:
+    case rr_mob_id_pickle_puff:
+    case rr_mob_id_noodle_knight:
+    case rr_mob_id_waffle_wyvern:
+    case rr_mob_id_tater_titan:
+    case rr_mob_id_belch_beetle:
+    case rr_mob_id_gobble_goblin:
+    case rr_mob_id_muffin_mimic:
+    case rr_mob_id_derpy_dodo:
+    case rr_mob_id_snort_snail:
+    case rr_mob_id_jelly_jester:
+    case rr_mob_id_banana_baron:
+    case rr_mob_id_sock_sorcerer:
+    case rr_mob_id_pancake_pouncer:
+    case rr_mob_id_wiggle_worm:
+    case rr_mob_id_pickleback:
+    case rr_mob_id_biscuit_brawler:
+    case rr_mob_id_cabbage_captain:
+    case rr_mob_id_soup_specter:
+    case rr_mob_id_goose_gremlin:
+    case rr_mob_id_squeaky_squid:
+    case rr_mob_id_pudding_pirate:
+    case rr_mob_id_crumb_crab:
+    case rr_mob_id_disco_turnip:
+    case rr_mob_id_yodel_yeti:
+    case rr_mob_id_marshmallow_marauder:
+    case rr_mob_id_fizzy_frog:
+    case rr_mob_id_toasty_troll:
+    case rr_mob_id_gravy_golem:
+    case rr_mob_id_cheese_chomper:
+    case rr_mob_id_rubber_duck_ranger:
+    case rr_mob_id_bloop_bat:
+    case rr_mob_id_mildly_mad_moose:
+    case rr_mob_id_salsa_sasquatch:
+    case rr_mob_id_spaghetti_specter:
+    case rr_mob_id_bubblegum_bison:
+    case rr_mob_id_tiny_tuba_turtle:
+    case rr_mob_id_confused_cactus:
+    case rr_mob_id_zoomie_zebra:
+    case rr_mob_id_cereal_sentinel:
+    case rr_mob_id_snack_dragon:
+    case rr_mob_id_fluffy_fiasco:
+    case rr_mob_id_sleepy_stegosnack:
+    case rr_mob_id_boing_bonbon:
+    case rr_mob_id_soggy_samurai:
+    case rr_mob_id_maraca_mandrill:
+    case rr_mob_id_wobbly_walrus:
+    case rr_mob_id_noisy_nacho:
+    case rr_mob_id_giggle_gremlin:
+        tick_ai_aggro_default(entity, this, RR_PLAYER_SPEED);
+        break;
     default:
         RR_UNREACHABLE("invalid ai aggro type state");
         break;

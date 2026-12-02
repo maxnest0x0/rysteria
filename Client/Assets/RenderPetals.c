@@ -28,7 +28,7 @@ struct rr_renderer petal_cache;
 void rr_renderer_draw_petal(struct rr_renderer *renderer, uint8_t id,
                             uint8_t flags)
 {
-    if (flags & 1)
+    if ((flags & 1) && id < rr_petal_id_loot_001)
     {
         rr_renderer_scale(renderer, 50 / IMAGE_SIZE);
         rr_renderer_draw_clipped_image(
@@ -2173,6 +2173,46 @@ void rr_renderer_draw_petal(struct rr_renderer *renderer, uint8_t id,
             rr_renderer_scale(renderer, 1 / 0.2f);
             break;
         default:
+            if (id >= rr_petal_id_loot_001 && id < rr_petal_id_max)
+            {
+                uint32_t seed = (uint32_t)id * 2654435761u;
+                uint32_t color =
+                    0xff000000 | ((0x60 + (seed & 0x7f)) << 16) |
+                    ((0x60 + ((seed >> 8) & 0x7f)) << 8) |
+                    (0x60 + ((seed >> 16) & 0x7f));
+                uint32_t accent = 0xff000000 | (~color & 0x00ffffff);
+                rr_renderer_scale(renderer, 0.5f);
+                rr_renderer_set_fill(renderer, color);
+                rr_renderer_begin_path(renderer);
+                switch (id % 4)
+                {
+                case 0:
+                    rr_renderer_round_rect(renderer, -38, -38, 76, 76, 12);
+                    break;
+                case 1:
+                    rr_renderer_move_to(renderer, 0, -48);
+                    rr_renderer_line_to(renderer, 42, -20);
+                    rr_renderer_line_to(renderer, 32, 34);
+                    rr_renderer_line_to(renderer, -32, 34);
+                    rr_renderer_line_to(renderer, -42, -20);
+                    break;
+                case 2:
+                    rr_renderer_arc(renderer, 0, 0, 42);
+                    break;
+                default:
+                    rr_renderer_move_to(renderer, 0, -48);
+                    rr_renderer_line_to(renderer, 42, 0);
+                    rr_renderer_line_to(renderer, 0, 48);
+                    rr_renderer_line_to(renderer, -42, 0);
+                    break;
+                }
+                rr_renderer_fill(renderer);
+                rr_renderer_set_fill(renderer, accent);
+                rr_renderer_begin_path(renderer);
+                rr_renderer_arc(renderer, 0, 0, 12 + id % 9);
+                rr_renderer_fill(renderer);
+                rr_renderer_scale(renderer, 2.0f);
+            }
             break;
         }
     }
@@ -2262,7 +2302,7 @@ static void rr_renderer_petal_cache_draw()
     rr_renderer_set_transform(&petal_cache, 1, 0, 0, 0, 1, 0);
     rr_renderer_translate(&petal_cache, IMAGE_SIZE / 2, IMAGE_SIZE / 2);
     struct rr_renderer_context_state state;
-    for (uint32_t i = 0; i < rr_petal_id_max; ++i)
+    for (uint32_t i = 0; i < rr_petal_id_loot_001; ++i)
     {
         rr_renderer_context_state_init(&petal_cache, &state);
         rr_renderer_scale(&petal_cache, IMAGE_SIZE / 50);
@@ -2280,8 +2320,8 @@ static void rr_renderer_petal_cache_redraw(void *captures)
 void rr_renderer_petal_cache_init()
 {
     rr_renderer_init(&petal_cache);
-    rr_renderer_set_dimensions(&petal_cache, IMAGE_SIZE * rr_petal_id_max,
-                               IMAGE_SIZE);
+    rr_renderer_set_dimensions(&petal_cache,
+                               IMAGE_SIZE * rr_petal_id_loot_001, IMAGE_SIZE);
     petal_cache.on_context_restore = rr_renderer_petal_cache_redraw;
     rr_renderer_petal_cache_draw();
 }

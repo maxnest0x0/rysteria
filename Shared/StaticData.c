@@ -50,6 +50,17 @@ struct rr_petal_base_stat_scale const defensive[rr_rarity_id_max] = {
     {11664,200.0}
 };
 
+#define RR_FUNNY_LOOT_ITEM(id)                                                \
+    {                                                                        \
+        rr_petal_id_loot_##id, rr_rarity_id_common, funny_loot_scale, 0.0f,  \
+            1.0f, 0.0f, 0, 0, {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}              \
+    }
+
+static struct rr_petal_base_stat_scale const funny_loot_scale[rr_rarity_id_max] = {
+    {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1},
+    {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1},
+};
+
 struct rr_petal_data RR_PETAL_DATA[rr_petal_id_max] = {
 //   id                     min_rarity              scale        dmg      hp   clump   cd 2cd  count
     {rr_petal_id_none,      rr_rarity_id_common,    offensive,  0.0f,   0.0f,   0.0f,   0,  0, {0,0,0,0,0,0,0,0,0,0,0}},
@@ -85,7 +96,108 @@ struct rr_petal_data RR_PETAL_DATA[rr_petal_id_max] = {
     {rr_petal_id_wax,       rr_rarity_id_unusual,   offensive, 10.0f,  10.0f,  10.0f,  38,  0, {2,2,2,2,2,2,2,2,2,2,2}},
     {rr_petal_id_sand,      rr_rarity_id_common,    offensive, 15.0f,  10.0f,  10.0f,  37,  0, {4,4,4,4,4,4,4,4,4,4,4}},
     {rr_petal_id_mint,      rr_rarity_id_unusual,   offensive,  5.0f,  10.0f,  10.0f,  50, 25, {1,1,1,1,1,1,1,1,1,1,1}},
+    RR_FUNNY_LOOT_ITEM(001),
+    RR_FUNNY_LOOT_ITEM(002),
+    RR_FUNNY_LOOT_ITEM(003),
+    RR_FUNNY_LOOT_ITEM(004),
+    RR_FUNNY_LOOT_ITEM(005),
+    RR_FUNNY_LOOT_ITEM(006),
+    RR_FUNNY_LOOT_ITEM(007),
+    RR_FUNNY_LOOT_ITEM(008),
+    RR_FUNNY_LOOT_ITEM(009),
+    RR_FUNNY_LOOT_ITEM(010),
+    RR_FUNNY_LOOT_ITEM(011),
+    RR_FUNNY_LOOT_ITEM(012),
+    RR_FUNNY_LOOT_ITEM(013),
+    RR_FUNNY_LOOT_ITEM(014),
+    RR_FUNNY_LOOT_ITEM(015),
+    RR_FUNNY_LOOT_ITEM(016),
+    RR_FUNNY_LOOT_ITEM(017),
+    RR_FUNNY_LOOT_ITEM(018),
+    RR_FUNNY_LOOT_ITEM(019),
+    RR_FUNNY_LOOT_ITEM(020),
+    RR_FUNNY_LOOT_ITEM(021),
+    RR_FUNNY_LOOT_ITEM(022),
+    RR_FUNNY_LOOT_ITEM(023),
+    RR_FUNNY_LOOT_ITEM(024),
+    RR_FUNNY_LOOT_ITEM(025),
+    RR_FUNNY_LOOT_ITEM(026),
+    RR_FUNNY_LOOT_ITEM(027),
+    RR_FUNNY_LOOT_ITEM(028),
+    RR_FUNNY_LOOT_ITEM(029),
+    RR_FUNNY_LOOT_ITEM(030),
+    RR_FUNNY_LOOT_ITEM(031),
+    RR_FUNNY_LOOT_ITEM(032),
+    RR_FUNNY_LOOT_ITEM(033),
+    RR_FUNNY_LOOT_ITEM(034),
+    RR_FUNNY_LOOT_ITEM(035),
+    RR_FUNNY_LOOT_ITEM(036),
+    RR_FUNNY_LOOT_ITEM(037),
+    RR_FUNNY_LOOT_ITEM(038),
+    RR_FUNNY_LOOT_ITEM(039),
+    RR_FUNNY_LOOT_ITEM(040),
+    RR_FUNNY_LOOT_ITEM(041),
+    RR_FUNNY_LOOT_ITEM(042),
+    RR_FUNNY_LOOT_ITEM(043),
+    RR_FUNNY_LOOT_ITEM(044),
+    RR_FUNNY_LOOT_ITEM(045),
+    RR_FUNNY_LOOT_ITEM(046),
+    RR_FUNNY_LOOT_ITEM(047),
+    RR_FUNNY_LOOT_ITEM(048),
+    RR_FUNNY_LOOT_ITEM(049),
+    RR_FUNNY_LOOT_ITEM(050),
+    RR_FUNNY_LOOT_ITEM(051),
+    RR_FUNNY_LOOT_ITEM(052),
+    RR_FUNNY_LOOT_ITEM(053),
+    RR_FUNNY_LOOT_ITEM(054),
+    RR_FUNNY_LOOT_ITEM(055),
+    RR_FUNNY_LOOT_ITEM(056),
+    RR_FUNNY_LOOT_ITEM(057),
+    RR_FUNNY_LOOT_ITEM(058),
+    RR_FUNNY_LOOT_ITEM(059),
+    RR_FUNNY_LOOT_ITEM(060),
+    RR_FUNNY_LOOT_ITEM(061),
+    RR_FUNNY_LOOT_ITEM(062),
+    RR_FUNNY_LOOT_ITEM(063),
+    RR_FUNNY_LOOT_ITEM(064),
+    RR_FUNNY_LOOT_ITEM(065),
+    RR_FUNNY_LOOT_ITEM(066),
+    RR_FUNNY_LOOT_ITEM(067),
+    RR_FUNNY_LOOT_ITEM(068),
+    RR_FUNNY_LOOT_ITEM(069),
+    RR_FUNNY_LOOT_ITEM(070),
+    RR_FUNNY_LOOT_ITEM(071),
+    RR_FUNNY_LOOT_ITEM(072),
+    RR_FUNNY_LOOT_ITEM(073),
+    RR_FUNNY_LOOT_ITEM(074),
+    RR_FUNNY_LOOT_ITEM(075),
+    RR_FUNNY_LOOT_ITEM(076),
+    RR_FUNNY_LOOT_ITEM(077),
+    RR_FUNNY_LOOT_ITEM(078),
+    RR_FUNNY_LOOT_ITEM(079),
+    RR_FUNNY_LOOT_ITEM(080),
+    RR_FUNNY_LOOT_ITEM(081),
+    RR_FUNNY_LOOT_ITEM(082),
+    RR_FUNNY_LOOT_ITEM(083),
+    RR_FUNNY_LOOT_ITEM(084),
+    RR_FUNNY_LOOT_ITEM(085),
+    RR_FUNNY_LOOT_ITEM(086),
+    RR_FUNNY_LOOT_ITEM(087),
+    RR_FUNNY_LOOT_ITEM(088),
+    RR_FUNNY_LOOT_ITEM(089),
+    RR_FUNNY_LOOT_ITEM(090),
+    RR_FUNNY_LOOT_ITEM(091),
+    RR_FUNNY_LOOT_ITEM(092),
+    RR_FUNNY_LOOT_ITEM(093),
+    RR_FUNNY_LOOT_ITEM(094),
+    RR_FUNNY_LOOT_ITEM(095),
+    RR_FUNNY_LOOT_ITEM(096),
+    RR_FUNNY_LOOT_ITEM(097),
+    RR_FUNNY_LOOT_ITEM(098),
+    RR_FUNNY_LOOT_ITEM(099),
+    RR_FUNNY_LOOT_ITEM(100),
 };    
+#undef RR_FUNNY_LOOT_ITEM
 
 char const *RR_PETAL_NAMES[rr_petal_id_max] = {
     "Secret",   "Petal",     "Pellet",    "Fossil", "Stinger",  "Berry",   "Shell",
@@ -93,6 +205,31 @@ char const *RR_PETAL_NAMES[rr_petal_id_max] = {
     "Bone",     "Web",       "Seed",      "Gravel", "Club",     "Crest",   "Droplet",
     "Beak",     "Lightning", "Third Eye", "Nest",   "Fireball", "Meat",    "Bubble",
     "Meteor",   "Mandible",  "Wax",       "Sand",   "Mint",
+    "Doodle Feather", "Wobble Button", "Sneezle Goo", "Pickle Spark",
+    "Noodle Knot", "Waffle Crumb", "Tater Pebble", "Belch Bubble",
+    "Gobble Beak", "Muffin Crust", "Dodo Toe", "Snort Pearl",
+    "Jelly Jingle", "Banana Peel", "Sock Lint", "Pancake Flake",
+    "Wiggle Slime", "Pickle Scale", "Biscuit Chip", "Cabbage Leaf",
+    "Soup Drop", "Goose Guffaw", "Squeak Shell", "Pudding Coin",
+    "Crumb Crown", "Disco Dust", "Yodel Echo", "Marshmallow Puff",
+    "Fizzy Drop", "Toasty Ash", "Gravy Blob", "Cheese Cube",
+    "Duck Quack", "Bloop Goo", "Moose Moustache", "Salsa Scoop",
+    "Spaghetti Strand", "Bubblegum Blister", "Tuba Valve", "Cactus Confetti",
+    "Zebra Stripe", "Cereal Flake", "Dragon Burp", "Fiasco Feather",
+    "Stego Chip", "Bonbon Bounce", "Samurai Sliver", "Maraca Seed",
+    "Walrus Whisker", "Nacho Chip", "Silly String", "Boing Spring",
+    "Chuckle Dust", "Wacky Wax", "Prank Pebble", "Squeak Button",
+    "Noodle Sauce", "Giggle Goo", "Wobble Gem", "Banana Button",
+    "Waffle Syrup", "Pickle Juice", "Socks of Doom", "Tiny Crown",
+    "Fuzzy Nib", "Bloop Pearl", "Doodle Nugget", "Jester Bell",
+    "Foam Fang", "Quirk Quartz", "Toast Crust", "Sneeze Stardust",
+    "Goofy Gear", "Lopsided Coin", "Mystery Meatball", "Confetti Chip",
+    "Burp Bubble", "Spicy Crumb", "Quack Token", "Wiggly Whisker",
+    "Sleepy Spark", "Fizzy Feather", "Grumpy Gumdrop", "Soup Spoon",
+    "Cabbage Medal", "Waffle Wing", "Tater Tot", "Goblin Giggle",
+    "Snail Slime", "Jelly Bean", "Disco Button", "Marshmallow Core",
+    "Turnip Top", "Cheese Rind", "Duck Feather", "Nacho Flake",
+    "Spaghetti Sauce", "Pickle Seed", "Pancake Syrup", "Rubber Band",
 };
     
 char const *RR_PETAL_DESCRIPTIONS[rr_petal_id_max] = {
@@ -128,7 +265,107 @@ char const *RR_PETAL_DESCRIPTIONS[rr_petal_id_max] = {
     "Does more damage if target hp is below 50%",
     "Made by the bees",
     "Very fine",
-    "Remember to feed your pets"
+    "Remember to feed your pets",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
+    "A silly collectible dropped by a world creature.",
 };
 
 struct rr_mob_data RR_MOB_DATA[rr_mob_id_max] = {
@@ -153,13 +390,98 @@ struct rr_mob_data RR_MOB_DATA[rr_mob_id_max] = {
     {rr_mob_id_spider,             rr_rarity_id_common, rr_rarity_id_cosmas,  20, 25, 25.0f, rr_rarity_id_common, rr_rarity_id_max,    rr_rarity_id_max,     {{rr_petal_id_web,      0.1},{rr_petal_id_third_eye, 0.01}}},
     {rr_mob_id_house_centipede,    rr_rarity_id_common, rr_rarity_id_cosmas,  25, 10, 23.0f, rr_rarity_id_common, rr_rarity_id_max,    rr_rarity_id_max,     {{rr_petal_id_peas,     0.1},{rr_petal_id_sand,      0.05}}},
     {rr_mob_id_lanternfly,         rr_rarity_id_common, rr_rarity_id_cosmas,  20, 10, 25.0f, rr_rarity_id_common, rr_rarity_id_max,    rr_rarity_id_max,     {{rr_petal_id_mint,     0.1},{rr_petal_id_sand,      0.05}}},
+    {rr_mob_id_mossling,           rr_rarity_id_common, rr_rarity_id_cosmas,  35,  8, 24.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_leaf, 0.15},{rr_petal_id_gravel, 0.12}}},
+    {rr_mob_id_frostkin,           rr_rarity_id_common, rr_rarity_id_cosmas,  50, 14, 26.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_shell, 0.12},{rr_petal_id_feather, 0.08}}},
+    {rr_mob_id_dune_scuttler,      rr_rarity_id_common, rr_rarity_id_cosmas,  42, 16, 25.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_gravel, 0.16},{rr_petal_id_magnet, 0.04}}},
+    {rr_mob_id_bloom_warden,       rr_rarity_id_common, rr_rarity_id_cosmas,  55, 17, 28.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_berry, 0.12},{rr_petal_id_seed, 0.05}}},
+    {rr_mob_id_cinderling,         rr_rarity_id_common, rr_rarity_id_cosmas,  65, 22, 27.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_fireball, 0.08},{rr_petal_id_uranium, 0.04}}},
+    {rr_mob_id_prism_sentinel,     rr_rarity_id_common, rr_rarity_id_cosmas,  80, 20, 30.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_uranium, 0.08},{rr_petal_id_lightning, 0.03}}},
+    {rr_mob_id_star_golem,         rr_rarity_id_common, rr_rarity_id_cosmas, 120, 28, 36.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_meteor, 0.04},{rr_petal_id_third_eye, 0.02}}},
+    {rr_mob_id_brambleback,        rr_rarity_id_common, rr_rarity_id_cosmas,  70, 18, 30.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_berry, 0.12},{rr_petal_id_club, 0.04}}},
+    {rr_mob_id_mire_lantern,       rr_rarity_id_common, rr_rarity_id_cosmas,  38, 20, 23.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_mint, 0.12},{rr_petal_id_web, 0.05}}},
+    {rr_mob_id_sandglass_burrower, rr_rarity_id_common, rr_rarity_id_cosmas,  85, 16, 31.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_gravel, 0.18},{rr_petal_id_magnet, 0.03}}},
+    {rr_mob_id_ashen_drifter,      rr_rarity_id_common, rr_rarity_id_cosmas,  58, 25, 28.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_fireball, 0.06},{rr_petal_id_uranium, 0.03}}},
+    {rr_mob_id_cloud_hopper,       rr_rarity_id_common, rr_rarity_id_cosmas,  48, 18, 25.0f, rr_rarity_id_common, rr_rarity_id_unusual, rr_rarity_id_rare, {{rr_petal_id_feather, 0.12},{rr_petal_id_lightning, 0.03}}},
+#define RR_FUNNY_MOB(id, hp, damage, radius, loot_a, chance_a, loot_b, chance_b) \
+    {                                                                            \
+        rr_mob_id_##id, rr_rarity_id_common, rr_rarity_id_cosmas, hp, damage,    \
+            radius, rr_rarity_id_common, rr_rarity_id_unusual,                  \
+            rr_rarity_id_rare,                                                  \
+            {{rr_petal_id_##loot_a, chance_a},                                  \
+             {rr_petal_id_##loot_b, chance_b}}                                  \
+    }
+    RR_FUNNY_MOB(sir_wobbletoes, 34, 9, 25.0f, loot_001, 0.22f, loot_002, 0.08f),
+    RR_FUNNY_MOB(sneezasaurus, 42, 12, 27.0f, loot_003, 0.22f, loot_004, 0.08f),
+    RR_FUNNY_MOB(pickle_puff, 30, 8, 24.0f, loot_005, 0.22f, loot_006, 0.08f),
+    RR_FUNNY_MOB(noodle_knight, 48, 15, 29.0f, loot_007, 0.22f, loot_008, 0.08f),
+    RR_FUNNY_MOB(waffle_wyvern, 55, 18, 31.0f, loot_009, 0.22f, loot_010, 0.08f),
+    RR_FUNNY_MOB(tater_titan, 80, 14, 34.0f, loot_011, 0.22f, loot_012, 0.08f),
+    RR_FUNNY_MOB(belch_beetle, 38, 17, 24.0f, loot_013, 0.22f, loot_014, 0.08f),
+    RR_FUNNY_MOB(gobble_goblin, 45, 16, 26.0f, loot_015, 0.22f, loot_016, 0.08f),
+    RR_FUNNY_MOB(muffin_mimic, 60, 12, 28.0f, loot_017, 0.22f, loot_018, 0.08f),
+    RR_FUNNY_MOB(derpy_dodo, 32, 11, 25.0f, loot_019, 0.22f, loot_020, 0.08f),
+    RR_FUNNY_MOB(snort_snail, 40, 10, 23.0f, loot_021, 0.22f, loot_022, 0.08f),
+    RR_FUNNY_MOB(jelly_jester, 44, 13, 26.0f, loot_023, 0.22f, loot_024, 0.08f),
+    RR_FUNNY_MOB(banana_baron, 52, 16, 28.0f, loot_025, 0.22f, loot_026, 0.08f),
+    RR_FUNNY_MOB(sock_sorcerer, 38, 19, 25.0f, loot_027, 0.22f, loot_028, 0.08f),
+    RR_FUNNY_MOB(pancake_pouncer, 47, 17, 27.0f, loot_029, 0.22f, loot_030, 0.08f),
+    RR_FUNNY_MOB(wiggle_worm, 28, 12, 22.0f, loot_031, 0.22f, loot_032, 0.08f),
+    RR_FUNNY_MOB(pickleback, 66, 20, 30.0f, loot_033, 0.22f, loot_034, 0.08f),
+    RR_FUNNY_MOB(biscuit_brawler, 58, 22, 29.0f, loot_035, 0.22f, loot_036, 0.08f),
+    RR_FUNNY_MOB(cabbage_captain, 62, 18, 30.0f, loot_037, 0.22f, loot_038, 0.08f),
+    RR_FUNNY_MOB(soup_specter, 36, 21, 26.0f, loot_039, 0.22f, loot_040, 0.08f),
+    RR_FUNNY_MOB(goose_gremlin, 44, 20, 27.0f, loot_041, 0.22f, loot_042, 0.08f),
+    RR_FUNNY_MOB(squeaky_squid, 50, 18, 28.0f, loot_043, 0.22f, loot_044, 0.08f),
+    RR_FUNNY_MOB(pudding_pirate, 70, 19, 31.0f, loot_045, 0.22f, loot_046, 0.08f),
+    RR_FUNNY_MOB(crumb_crab, 54, 17, 28.0f, loot_047, 0.22f, loot_048, 0.08f),
+    RR_FUNNY_MOB(disco_turnip, 42, 22, 26.0f, loot_049, 0.22f, loot_050, 0.08f),
+    RR_FUNNY_MOB(yodel_yeti, 90, 24, 35.0f, loot_051, 0.22f, loot_052, 0.08f),
+    RR_FUNNY_MOB(marshmallow_marauder, 75, 20, 32.0f, loot_053, 0.22f, loot_054, 0.08f),
+    RR_FUNNY_MOB(fizzy_frog, 40, 18, 25.0f, loot_055, 0.22f, loot_056, 0.08f),
+    RR_FUNNY_MOB(toasty_troll, 82, 25, 34.0f, loot_057, 0.22f, loot_058, 0.08f),
+    RR_FUNNY_MOB(gravy_golem, 110, 22, 38.0f, loot_059, 0.22f, loot_060, 0.08f),
+    RR_FUNNY_MOB(cheese_chomper, 65, 26, 31.0f, loot_061, 0.22f, loot_062, 0.08f),
+    RR_FUNNY_MOB(rubber_duck_ranger, 48, 23, 28.0f, loot_063, 0.22f, loot_064, 0.08f),
+    RR_FUNNY_MOB(bloop_bat, 36, 24, 24.0f, loot_065, 0.22f, loot_066, 0.08f),
+    RR_FUNNY_MOB(mildly_mad_moose, 95, 27, 37.0f, loot_067, 0.22f, loot_068, 0.08f),
+    RR_FUNNY_MOB(salsa_sasquatch, 88, 26, 36.0f, loot_069, 0.22f, loot_070, 0.08f),
+    RR_FUNNY_MOB(spaghetti_specter, 58, 28, 30.0f, loot_071, 0.22f, loot_072, 0.08f),
+    RR_FUNNY_MOB(bubblegum_bison, 100, 25, 38.0f, loot_073, 0.22f, loot_074, 0.08f),
+    RR_FUNNY_MOB(tiny_tuba_turtle, 62, 21, 30.0f, loot_075, 0.22f, loot_076, 0.08f),
+    RR_FUNNY_MOB(confused_cactus, 72, 23, 32.0f, loot_077, 0.22f, loot_078, 0.08f),
+    RR_FUNNY_MOB(zoomie_zebra, 54, 30, 29.0f, loot_079, 0.22f, loot_080, 0.08f),
+    RR_FUNNY_MOB(cereal_sentinel, 85, 27, 35.0f, loot_081, 0.22f, loot_082, 0.08f),
+    RR_FUNNY_MOB(snack_dragon, 120, 32, 40.0f, loot_083, 0.22f, loot_084, 0.08f),
+    RR_FUNNY_MOB(fluffy_fiasco, 74, 29, 34.0f, loot_085, 0.22f, loot_086, 0.08f),
+    RR_FUNNY_MOB(sleepy_stegosnack, 105, 26, 39.0f, loot_087, 0.22f, loot_088, 0.08f),
+    RR_FUNNY_MOB(boing_bonbon, 60, 31, 31.0f, loot_089, 0.22f, loot_090, 0.08f),
+    RR_FUNNY_MOB(soggy_samurai, 92, 33, 36.0f, loot_091, 0.22f, loot_092, 0.08f),
+    RR_FUNNY_MOB(maraca_mandrill, 68, 30, 33.0f, loot_093, 0.22f, loot_094, 0.08f),
+    RR_FUNNY_MOB(wobbly_walrus, 115, 29, 40.0f, loot_095, 0.22f, loot_096, 0.08f),
+    RR_FUNNY_MOB(noisy_nacho, 80, 32, 35.0f, loot_097, 0.22f, loot_098, 0.08f),
+    RR_FUNNY_MOB(giggle_gremlin, 72, 34, 33.0f, loot_099, 0.22f, loot_100, 0.08f),
+#undef RR_FUNNY_MOB
 };
 
 char const *RR_MOB_NAMES[rr_mob_id_max] = {
 "Triceratops","T-Rex","Fern","Tree","Pteranodon","Dakotaraptor",
 "Pachycephalosaurus","Ornithomimus","Ankylosaurus","Meteor",
 "Quetzalcoatlus","Edmontosaurus","Ant","Hornet","Dragonfly",
-"Honeybee","Beehive","Spider","House Centipede","Lanternfly"
+"Honeybee","Beehive","Spider","House Centipede","Lanternfly",
+"Mossling","Frostkin","Dune Scuttler","Bloom Warden","Cinderling",
+"Prism Sentinel","Star Golem","Brambleback","Mire Lantern",
+"Sandglass Burrower","Ashen Drifter","Cloud Hopper",
+"Sir Wobbletoes","Sneezasaurus","Pickle Puff","Noodle Knight","Waffle Wyvern",
+"Tater Titan","Belch Beetle","Gobble Goblin","Muffin Mimic","Derpy Dodo",
+"Snort Snail","Jelly Jester","Banana Baron","Sock Sorcerer","Pancake Pouncer",
+"Wiggle Worm","Pickleback","Biscuit Brawler","Cabbage Captain","Soup Specter",
+"Goose Gremlin","Squeaky Squid","Pudding Pirate","Crumb Crab","Disco Turnip",
+"Yodel Yeti","Marshmallow Marauder","Fizzy Frog","Toasty Troll","Gravy Golem",
+"Cheese Chomper","Rubber Duck Ranger","Bloop Bat","Mildly Mad Moose",
+"Salsa Sasquatch","Spaghetti Specter","Bubblegum Bison","Tiny Tuba Turtle",
+"Confused Cactus","Zoomie Zebra","Cereal Sentinel","Snack Dragon",
+"Fluffy Fiasco","Sleepy Stegosnack","Boing Bonbon","Soggy Samurai",
+"Maraca Mandrill","Wobbly Walrus","Noisy Nacho","Giggle Gremlin"
 };
 
 uint32_t RR_MOB_DIFFICULTY_COEFFICIENTS[rr_mob_id_max] = {
@@ -175,6 +497,35 @@ uint32_t RR_MOB_DIFFICULTY_COEFFICIENTS[rr_mob_id_max] = {
     1, //meteor
     5, //quetz
     3, //edmo
+    0, //ant
+    0, //hornet
+    0, //dragonfly
+    0, //honeybee
+    0, //beehive
+    0, //spider
+    0, //house centipede
+    0, //lanternfly
+    2, //mossling
+    3, //frostkin
+    3, //dune scuttler
+    4, //bloom warden
+    5, //cinderling
+    6, //prism sentinel
+    8, //star golem
+    5, //brambleback
+    3, //mire lantern
+    5, //sandglass burrower
+    6, //ashen drifter
+    4, //cloud hopper
+    2, 2, 2, 2,
+    3, 3, 3, 3, 3, 3, 3, 3,
+    4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+    5, 5, 5, 5,
+    6, 6, 6, 6, 6, 6, 6, 6,
+    7, 7, 7, 7,
+    8, 8, 8, 8,
+    9, 9, 9,
+    10, 10, 10,
 };
 
 double RR_HELL_CREEK_MOB_ID_RARITY_COEFFICIENTS[rr_mob_id_max] = {
@@ -540,21 +891,21 @@ static void init_world_maze(void)
     world_mark_ellipse(45, 135, 13, 12, rr_world_region_divine_gardens, 68);
     world_mark_ellipse(105, 135, 13, 12, rr_world_region_cosmic_expanse, 76);
 
-    world_mark_bridge(75, 51, 75, 61, 3);
-    world_mark_bridge(55, 69, 67, 69, 8);
-    world_mark_bridge(83, 69, 95, 69, 8);
-    world_mark_bridge(75, 77, 75, 85, 3);
-    world_mark_bridge(69, 89, 55, 103, 4);
-    world_mark_bridge(81, 89, 95, 103, 4);
-    world_mark_bridge(75, 93, 75, 107, 3);
+    world_mark_bridge(75, 51, 75, 61, 1.5f);
+    world_mark_bridge(55, 69, 67, 69, 1.5f);
+    world_mark_bridge(83, 69, 95, 69, 1.5f);
+    world_mark_bridge(75, 77, 75, 85, 1.5f);
+    world_mark_bridge(69, 89, 55, 103, 1.5f);
+    world_mark_bridge(81, 89, 95, 103, 1.5f);
+    world_mark_bridge(75, 93, 75, 107, 1.5f);
 
-    world_mark_bridge(75, 27, 75, 35, 4);
-    world_mark_bridge(123, 55, 115, 69, 4);
-    world_mark_bridge(27, 75, 35, 69, 4);
-    world_mark_bridge(123, 95, 109, 103, 4);
-    world_mark_bridge(135, 57, 135, 83, 4);
-    world_mark_bridge(50, 123, 55, 113, 4);
-    world_mark_bridge(100, 123, 95, 113, 4);
+    world_mark_bridge(75, 27, 75, 35, 1.5f);
+    world_mark_bridge(123, 55, 115, 69, 1.5f);
+    world_mark_bridge(27, 75, 35, 69, 1.5f);
+    world_mark_bridge(123, 95, 109, 103, 1.5f);
+    world_mark_bridge(135, 57, 135, 83, 1.5f);
+    world_mark_bridge(50, 123, 55, 113, 1.5f);
+    world_mark_bridge(100, 123, 95, 113, 1.5f);
 
     init(WORLD);
     for (uint32_t y = 0; y < WORLD_TEMPLATE_DIM; ++y)

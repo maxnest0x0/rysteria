@@ -30,7 +30,7 @@
 static uint8_t changelog_container_should_show(struct rr_ui_element *this,
                                                struct rr_game *game)
 {
-    return game->top_ui_open == 2 && !game->simulation_ready;
+    return game->menu_open == rr_game_menu_changelog;
 }
 
 static void changelog_container_animate(struct rr_ui_element *this,
@@ -43,37 +43,41 @@ static void changelog_container_animate(struct rr_ui_element *this,
         0);
 }
 
-static void inventory_toggle_on_render(struct rr_ui_element *this,
-                                       struct rr_game *game)
+static void changelog_toggle_button_on_render(struct rr_ui_element *this,
+                                              struct rr_game *game)
 {
     struct rr_renderer *renderer = game->renderer;
-    if (game->focused == this)
-        renderer->state.filter.amount = 0.2;
+    if (rr_ui_mouse_over(this, game))
+        rr_renderer_add_color_filter(renderer, 0xff000000, 0.2);
     rr_renderer_scale(renderer, renderer->scale);
     rr_renderer_set_fill(renderer, this->fill);
-    renderer->state.filter.amount += 0.2;
-    rr_renderer_set_stroke(renderer, this->fill);
-    rr_renderer_set_line_width(renderer, 6);
-    rr_renderer_set_line_cap(renderer, 1);
     rr_renderer_begin_path(renderer);
-    rr_renderer_round_rect(renderer, -this->width / 2, -this->height / 2,
-                           this->width, this->height, 6);
+    rr_renderer_round_rect(renderer, -this->abs_width / 2,
+                           -this->abs_height / 2, this->abs_width,
+                           this->abs_height, 6);
     rr_renderer_fill(renderer);
-    rr_renderer_stroke(renderer);
+    rr_renderer_set_text_baseline(renderer, 1);
+    rr_renderer_set_text_align(renderer, 1);
+    renderer->state.filter.amount = 0;
+    rr_renderer_set_fill(renderer, 0xffffffff);
+    rr_renderer_set_stroke(renderer, 0xff222222);
+    rr_renderer_set_text_size(renderer, this->abs_height / 2);
+    rr_renderer_set_line_width(renderer, this->abs_height / 2 * 0.12);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_stroke_text(renderer, "Updates", 0, 0);
+    rr_renderer_fill_text(renderer, "Updates", 0, 0);
 }
 
 static void changelog_toggle_button_on_event(struct rr_ui_element *this,
                                              struct rr_game *game)
 {
-    if (game->pressed != this)
+    if (game->pressed != this ||
+        !(game->input_data->mouse_buttons_up_this_tick & 1))
         return;
-    if (game->input_data->mouse_buttons_up_this_tick & 1)
-    {
-        if (game->top_ui_open == 2)
-            game->top_ui_open = 0;
-        else
-            game->top_ui_open = 2;
-    }
+    game->menu_open = game->menu_open == rr_game_menu_changelog
+                          ? rr_game_menu_none
+                          : rr_game_menu_changelog;
+    game->cursor = rr_game_cursor_pointer;
 }
 
 static void changelog_divider_on_render(struct rr_ui_element *this,
@@ -110,16 +114,17 @@ static struct rr_ui_element *changelog_divider_init()
 static uint8_t changelog_button_should_show(struct rr_ui_element *this,
                                             struct rr_game *game)
 {
-    return !game->simulation_ready;
+    return 1;
 }
 
 struct rr_ui_element *rr_ui_changelog_toggle_button_init()
 {
     struct rr_ui_element *this = rr_ui_element_init();
     rr_ui_set_background(this, 0xff888888);
-    this->abs_width = this->abs_height = this->width = this->height = 40;
+    this->abs_width = this->width = 110;
+    this->abs_height = this->height = 40;
     this->on_event = changelog_toggle_button_on_event;
-    this->on_render = inventory_toggle_on_render;
+    this->on_render = changelog_toggle_button_on_render;
     this->should_show = changelog_button_should_show;
     return this;
 }
@@ -132,15 +137,40 @@ struct rr_ui_element *rr_ui_changelog_container_init()
                 rr_ui_set_justify(
                     rr_ui_v_container_init(
                         rr_ui_container_init(), 10, 10,
-                        rr_ui_text_init("Changelog", 36, 0xffffffff),
+                        rr_ui_text_init("Updates", 36, 0xffffffff),
                         rr_ui_scroll_container_init(
                             rr_ui_justify_all(
                                 rr_ui_v_container_init(
                                     rr_ui_container_init(), 10, 10,
+                                    rr_ui_text_init("December 2, 2026", 24,
+                                                    0xffffffff),
+                                    rr_ui_static_space_init(10),
+                                    rr_ui_text_init(
+                                        "Expanded the world to 300 x 300 with "
+                                        "rarity regions up to Cosmas and a "
+                                        "rarity map.",
+                                        16, 0xffffffff),
+                                    rr_ui_text_init(
+                                        "Added biome-specific ground colors "
+                                        "and centered the spawn in the green "
+                                        "plains.",
+                                        16, 0xffffffff),
+                                    rr_ui_text_init(
+                                        "Narrowed the bridges across rivers.",
+                                        16, 0xffffffff),
+                                    rr_ui_text_init(
+                                        "Added 50 funny original mobs with "
+                                        "regional spawns and unique stats.",
+                                        16, 0xffffffff),
+                                    rr_ui_text_init(
+                                        "Added 100 collectible loot items, "
+                                        "two unique drops for each new mob.",
+                                        16, 0xffffffff),
+                                    changelog_divider_init(),
                                     rr_ui_text_init("7/29/2023", 24,
                                                     0xffffffff),
                                     rr_ui_static_space_init(10),
-                                    rr_ui_text_init("Petas now act as one "
+                                    rr_ui_text_init("Petals now act as one "
                                                     "entity before being shot",
                                                     16, 0xffffffff),
                                     rr_ui_text_init("Buffed peas", 16,
