@@ -444,7 +444,11 @@ void rr_game_init(struct rr_game *this)
                 rr_ui_set_justify(
                     rr_ui_h_container_init(rr_ui_container_init(), 10, 10,
                     rr_ui_leaderboard_init(this),
-                    rr_ui_minimap_init(this),
+                    rr_ui_v_container_init(rr_ui_container_init(), 10, 8,
+                        rr_ui_minimap_init(this),
+                        rr_ui_set_justify(
+                            rr_ui_world_map_button_init(), 1, -1),
+                        NULL),
                     NULL
                 )
             , 1, -1),
@@ -813,6 +817,8 @@ void rr_game_init(struct rr_game *this)
             // remember that these don't have a container
         }
     }
+
+    rr_ui_container_add_element(this->window, rr_ui_world_map_init());
 
     rr_assets_init(this);
     rr_game_cache_load(this);
@@ -1811,9 +1817,14 @@ void rr_game_tick(struct rr_game *this, float delta)
                 rr_write_serverbound_packet_mobile(this);
             rr_write_dev_cheat_packets(this, 0);
         }
-        if ((!this->simulation_ready &&
+        if (this->simulation_ready &&
+            this->menu_open == rr_game_menu_world_map &&
+            rr_bitset_get_bit(this->input_data->keys_pressed_this_tick, 27))
+            this->menu_open = 0;
+        else if ((!this->simulation_ready &&
              rr_bitset_get_bit(this->input_data->keys_pressed_this_tick, 13)) ||
             (this->simulation_ready && !this->cache.disable_leave_hotkey &&
+             this->menu_open != rr_game_menu_world_map &&
              rr_bitset_get_bit(this->input_data->keys_pressed_this_tick, 27)))
         {
             if (!this->simulation_ready)

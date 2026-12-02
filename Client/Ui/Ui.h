@@ -257,6 +257,8 @@ extern struct rr_ui_element *rr_ui_level_bar_init(float);
 extern struct rr_ui_element *rr_ui_loot_container_init();
 
 extern struct rr_ui_element *rr_ui_minimap_init(struct rr_game *);
+extern struct rr_ui_element *rr_ui_world_map_button_init();
+extern struct rr_ui_element *rr_ui_world_map_init();
 
 extern struct rr_ui_element *rr_ui_leaderboard_init(struct rr_game *);
 
