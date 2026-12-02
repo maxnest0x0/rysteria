@@ -1,6 +1,7 @@
 build/
 build-default/
 build-pvp/
+build-world/
 frontend_release_build/
 node_modules/
 .vs/

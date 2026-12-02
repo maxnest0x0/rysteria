@@ -66,6 +66,22 @@
             "problemMatcher": []
         },
         {
+            "label": "Minecraft World Server",
+            "type": "shell",
+            "command": "until ../build-world/rrolf-server; do sleep 1; done",
+            "options": {
+                "cwd": "${workspaceFolder}/Server/build-world"
+            },
+            "isBackground": true,
+            "runOptions": {
+                "runOn": "folderOpen"
+            },
+            "presentation": {
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "Client Build",
             "type": "shell",
             "command": "make -j$(nproc) && cp rrolf-client.* ../public",
@@ -114,11 +130,28 @@
             "problemMatcher": []
         },
         {
+            "label": "Minecraft World Build",
+            "type": "shell",
+            "command": "make -j$(nproc) && (pkill -fx ../build-world/rrolf-server || true)",
+            "options": {
+                "cwd": "${workspaceFolder}/Server/build-world"
+            },
+            "group": "build",
+            "runOptions": {
+                "runOn": "folderOpen"
+            },
+            "presentation": {
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "Build All",
             "dependsOn": [
                 "Client Build",
                 "Default Build",
-                "PvP Build"
+                "PvP Build",
+                "Minecraft World Build"
             ],
             "group": {
                 "kind": "build",

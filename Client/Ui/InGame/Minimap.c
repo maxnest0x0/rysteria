@@ -30,6 +30,29 @@
 struct rr_renderer minimap;
 
 static uint8_t previous_biome = 255;
+static uint32_t const world_region_colors[rr_world_region_bridge + 1] = {
+    0xff466a8a, 0xffb69b71, 0xffc7e9ff, 0xff31513b, 0xffe6c45f,
+    0xff26823c, 0xff527b5a, 0xffa83232, 0xff9a8060,
+};
+
+static void minimap_set_tile_fill(struct rr_renderer *renderer, uint8_t biome,
+                                  uint8_t difficulty, uint8_t region)
+{
+    if (biome == rr_biome_id_world)
+    {
+        if (region > rr_world_region_bridge)
+            region = rr_world_region_water;
+        rr_renderer_set_fill(renderer, world_region_colors[region]);
+    }
+    else
+    {
+        if (difficulty % 2 == 0)
+            renderer->state.filter.amount =
+                (difficulty >= 4 && difficulty <= 8) || difficulty == 12 ? 0.3
+                                                                         : 0.5;
+        rr_renderer_set_fill(renderer, RR_RARITY_COLORS[difficulty / 2]);
+    }
+}
 
 #define DRAW_MINIMAP(renderer, grid)                                           \
     if (arena->biome != previous_biome)                                        \
@@ -43,14 +66,11 @@ static uint8_t previous_biome = 255;
             {                                                                  \
                 uint8_t at = grid[y * maze_dim + x].value;                     \
                 uint8_t difficulty = grid[y * maze_dim + x].difficulty / 4;    \
+                uint8_t region = grid[y * maze_dim + x].region;                \
                 if (at == 1)                                                   \
                 {                                                              \
-                    if (difficulty % 2 == 0)                                   \
-                        (renderer)->state.filter.amount =                      \
-                            (difficulty >= 4 && difficulty <= 8) ||            \
-                            difficulty == 12 ? 0.3 : 0.5;                      \
-                    rr_renderer_set_fill(                                      \
-                        renderer, RR_RARITY_COLORS[difficulty / 2]);           \
+                    minimap_set_tile_fill(renderer, arena->biome, difficulty,  \
+                                          region);                             \
                     rr_renderer_begin_path(renderer);                          \
                     rr_renderer_fill_rect(renderer, x *s, y *s, s, s);         \
                 }                                                              \
@@ -70,12 +90,8 @@ static uint8_t previous_biome = 255;
                     uint8_t left = (at >> 1) & 1;                              \
                     uint8_t top = at & 1;                                      \
                     uint8_t inverse = (at >> 3) & 1;                           \
-                    if (difficulty % 2 == 0)                                   \
-                        (renderer)->state.filter.amount =                      \
-                            (difficulty >= 4 && difficulty <= 8) ||            \
-                            difficulty == 12 ? 0.3 : 0.5;                      \
-                    rr_renderer_set_fill(                                      \
-                        renderer, RR_RARITY_COLORS[difficulty / 2]);           \
+                    minimap_set_tile_fill(renderer, arena->biome, difficulty,  \
+                                          region);                             \
                     rr_renderer_begin_path(renderer);                          \
                     rr_renderer_move_to(renderer, (x + inverse ^ left) * s,    \
                                         (y + inverse ^ top) * s);              \

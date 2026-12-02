@@ -450,6 +450,91 @@ static double get_prd_base(double p)
     init_maze(sizeof(RR_MAZE_##MAZE[0]) / sizeof(struct rr_maze_grid),         \
               &RR_MAZE_TEMPLATE_##MAZE[0][0], &RR_MAZE_##MAZE[0][0]);
 
+#define WORLD_TEMPLATE_DIM 40
+static uint8_t RR_WORLD_REGION_TEMPLATE[WORLD_TEMPLATE_DIM]
+                                                 [WORLD_TEMPLATE_DIM];
+
+static void world_set_cell(uint32_t x, uint32_t y, uint8_t region,
+                           uint8_t difficulty)
+{
+    if (x >= WORLD_TEMPLATE_DIM || y >= WORLD_TEMPLATE_DIM)
+        return;
+    RR_MAZE_TEMPLATE_WORLD[y][x] = difficulty;
+    RR_WORLD_REGION_TEMPLATE[y][x] = region;
+}
+
+static void world_mark_ellipse(int32_t center_x, int32_t center_y, float rx,
+                               float ry, uint8_t region, uint8_t difficulty)
+{
+    for (uint32_t y = 0; y < WORLD_TEMPLATE_DIM; ++y)
+        for (uint32_t x = 0; x < WORLD_TEMPLATE_DIM; ++x)
+        {
+            float dx = ((int32_t)x - center_x) / rx;
+            float dy = ((int32_t)y - center_y) / ry;
+            if (dx * dx + dy * dy <= 1)
+                world_set_cell(x, y, region, difficulty);
+        }
+}
+
+static void world_mark_rectangle(uint32_t left, uint32_t top, uint32_t right,
+                                 uint32_t bottom, uint8_t region,
+                                 uint8_t difficulty)
+{
+    for (uint32_t y = top; y <= bottom; ++y)
+        for (uint32_t x = left; x <= right; ++x)
+            world_set_cell(x, y, region, difficulty);
+}
+
+static void world_mark_bridge(float start_x, float start_y, float end_x,
+                              float end_y, float width)
+{
+    float dx = end_x - start_x;
+    float dy = end_y - start_y;
+    float length_squared = dx * dx + dy * dy;
+    float radius_squared = width * width / 4;
+    for (uint32_t y = 0; y < WORLD_TEMPLATE_DIM; ++y)
+        for (uint32_t x = 0; x < WORLD_TEMPLATE_DIM; ++x)
+        {
+            float t = ((x - start_x) * dx + (y - start_y) * dy) /
+                      length_squared;
+            t = rr_fclamp(t, 0, 1);
+            float nearest_x = start_x + t * dx;
+            float nearest_y = start_y + t * dy;
+            float distance_x = x - nearest_x;
+            float distance_y = y - nearest_y;
+            if (distance_x * distance_x + distance_y * distance_y <=
+                radius_squared + 0.25f)
+                world_set_cell(x, y, rr_world_region_bridge, 8);
+        }
+}
+
+static void init_world_maze(void)
+{
+    world_mark_ellipse(20, 4, 6, 4, rr_world_region_snow, 12);
+    world_mark_ellipse(5, 17, 5, 7, rr_world_region_taiga, 16);
+    world_mark_ellipse(35, 17, 5, 7, rr_world_region_desert, 16);
+    world_mark_ellipse(10, 34, 7, 5, rr_world_region_jungle, 20);
+    world_mark_ellipse(30, 34, 7, 5, rr_world_region_swamp, 20);
+    world_mark_ellipse(20, 38, 5, 2, rr_world_region_nether, 28);
+    world_mark_rectangle(16, 13, 24, 21, rr_world_region_hub, 4);
+    world_mark_rectangle(17, 25, 23, 29, rr_world_region_hub, 8);
+    world_mark_bridge(20, 8, 20, 13, 1.5f);
+    world_mark_bridge(10, 17, 16, 17, 4);
+    world_mark_bridge(24, 17, 30, 17, 4);
+    world_mark_bridge(20, 21, 20, 25, 1.5f);
+    world_mark_bridge(17, 27, 10, 34, 2);
+    world_mark_bridge(23, 27, 30, 34, 2);
+    world_mark_bridge(20, 29, 20, 36, 1.5f);
+
+    init(WORLD);
+    for (uint32_t y = 0; y < WORLD_TEMPLATE_DIM; ++y)
+        for (uint32_t x = 0; x < WORLD_TEMPLATE_DIM; ++x)
+            for (uint32_t dy = 0; dy < 2; ++dy)
+                for (uint32_t dx = 0; dx < 2; ++dx)
+                    RR_MAZE_WORLD[y * 2 + dy][x * 2 + dx].region =
+                        RR_WORLD_REGION_TEMPLATE[y][x];
+}
+
 void rr_static_data_init()
 {
     for (uint32_t r = 0; r < rr_rarity_id_max - 1; ++r)
@@ -458,6 +543,7 @@ void rr_static_data_init()
     init(HELL_CREEK);
     init(BURROW);
     init(PVP);
+    init_world_maze();
 #ifdef RR_SERVER
     print_chances(1);  // c
     print_chances(4);  // C
@@ -607,6 +693,7 @@ RR_DEFINE_MAZE(PVP, 80) = {
 {_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_}, // 39
 };
 // clang-format on
+RR_DEFINE_MAZE(WORLD, 80);
 RR_DEFINE_MAZE(BURROW, 4) = {{1, 1}, {0, 1}};
 
 #define MAZE_ENTRY(MAZE, GRID_SIZE)                                            \
@@ -633,6 +720,9 @@ struct rr_maze_declaration RR_MAZES[rr_biome_id_max] = {
         { 9, 30, 3, 3, 10, 31, 80},  // 4
         {31, 35, 3, 3, 32, 36, 100}, // 5
     }},
+    {MAZE_ENTRY(WORLD, 1024), 1, {
+        {16, 13, 9, 9, 19, 16, 1},
+    }},
     {MAZE_ENTRY(HELL_CREEK, 1024), 0},
     {MAZE_ENTRY(BURROW, 512), 0},
 };
@@ -640,6 +730,7 @@ struct rr_maze_declaration RR_MAZES[rr_biome_id_max] = {
 struct rr_biome_server RR_BIOME_SERVERS[rr_biome_id_max] = {
     {"default",   1234,           "hc"}, // hell creek
     {"pvp",       1235,          "pvp"}, // pvp
+    {"world",     1236,        "world"}, // mixed world
     {NULL,           0,           NULL}, // garden, doesn't have a server
     {NULL,           0,           NULL}, // beehive, lives inside other arenas
 };

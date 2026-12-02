@@ -38,6 +38,7 @@
 #include <Client/Storage.h>
 #include <Client/System/ParticleRender.h>
 #include <Client/Ui/Engine.h>
+#include <Client/Ui/Ui.h>
 #include <Shared/Api.h>
 #include <Shared/Binary.h>
 #include <Shared/Bitset.h>
@@ -492,7 +493,7 @@ void rr_game_init(struct rr_game *this)
                             rr_ui_flex_container_init(
                                 rr_ui_h_container_init(rr_ui_container_init(), 0, 10,
                                     rr_ui_biome_button_init("Hell Creek", 0xff990000, rr_biome_id_hell_creek),
-                                    rr_ui_biome_button_init("PvP", 0xff3a6ee0, rr_biome_id_pvp),
+                                    rr_ui_biome_button_init("Minecraft", 0xff477d3c, rr_biome_id_world),
                                     NULL
                                 ),
                                 rr_ui_h_container_init(rr_ui_container_init(), 0, 10,
@@ -1683,7 +1684,8 @@ void rr_game_tick(struct rr_game *this, float delta)
                                       currY + GRID_SIZE / 2);
                 rr_renderer_scale(this->renderer, (GRID_SIZE + 2) / 256);
                 if (this->selected_biome == rr_biome_id_hell_creek ||
-                    this->selected_biome == rr_biome_id_pvp)
+                    this->selected_biome == rr_biome_id_pvp ||
+                    this->selected_biome == rr_biome_id_world)
                     rr_renderer_draw_tile_hell_creek(this->renderer,
                                                      tile_index);
                 else

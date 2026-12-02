@@ -106,6 +106,10 @@ if(PVP)
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DPVP")
 endif()
 
+if(WORLD)
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DWORLD")
+endif()
+
 add_executable(rrolf-server ${SRCS})
 
 if (WINDOWS)

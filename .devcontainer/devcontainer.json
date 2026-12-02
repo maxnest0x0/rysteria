@@ -6,6 +6,7 @@
         "Client": "cmake -S Client -B Client/build -DWASM_BUILD=1",
         "Default Server": "cmake -S Server -B Server/build-default",
         "PvP Server": "cmake -S Server -B Server/build-pvp -DPVP=1",
+        "Minecraft World Server": "cmake -S Server -B Server/build-world -DWORLD=1",
         "Master Server": "npm install --prefix MasterServer"
     },
     "portsAttributes": {
@@ -23,6 +24,10 @@
         },
         "1235": {
             "label": "PvP Server",
+            "onAutoForward": "openBrowserOnce"
+        },
+        "1236": {
+            "label": "Minecraft World Server",
             "onAutoForward": "openBrowserOnce"
         }
     },

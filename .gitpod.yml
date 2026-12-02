@@ -43,6 +43,16 @@ tasks:
       cd Server/build &&
       make -j && until ./rrolf-server; do sleep 1; done
 
+  - name: Minecraft World Server
+    init: |
+      mkdir Server/build-world &&
+      cd Server/build-world &&
+      cmake -DWORLD=1 .. &&
+      cd ../..
+    command: |
+      cd Server/build-world &&
+      make -j && until ./rrolf-server; do sleep 1; done
+
 ports:
   - port: 8080
     name: HTTP Server
@@ -55,5 +65,10 @@ ports:
 
   - port: 1234
     name: Game Server
+    onOpen: ignore
+    visibility: public
+
+  - port: 1236
+    name: Minecraft World Server
     onOpen: ignore
     visibility: public

@@ -41,6 +41,10 @@ uint32_t get_spawn_rarity(float difficulty)
 
 uint8_t get_spawn_id(uint8_t biome, struct rr_maze_grid *zone)
 {
+    if (biome == rr_biome_id_world &&
+        (zone->region == rr_world_region_jungle ||
+         zone->region == rr_world_region_swamp))
+        biome = rr_biome_id_garden;
     double *table =
         biome < rr_biome_id_garden ? RR_HELL_CREEK_MOB_ID_RARITY_COEFFICIENTS
                                    : RR_GARDEN_MOB_ID_RARITY_COEFFICIENTS;

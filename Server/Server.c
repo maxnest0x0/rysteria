@@ -315,6 +315,9 @@ void rr_server_init(struct rr_server *this)
 #ifndef RIVET_BUILD
     // RR_GLOBAL_BIOME = rr_biome_id_garden;
 #endif
+#ifdef WORLD
+    RR_GLOBAL_BIOME = rr_biome_id_world;
+#endif
 #ifdef PVP
     RR_GLOBAL_BIOME = rr_biome_id_pvp;
 #endif

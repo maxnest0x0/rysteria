@@ -90,9 +90,23 @@ enum rr_biome_id
 {
     rr_biome_id_hell_creek,
     rr_biome_id_pvp,
+    rr_biome_id_world,
     rr_biome_id_garden,
     rr_biome_id_beehive,
     rr_biome_id_max
+};
+
+enum rr_world_region_id
+{
+    rr_world_region_water,
+    rr_world_region_hub,
+    rr_world_region_snow,
+    rr_world_region_taiga,
+    rr_world_region_desert,
+    rr_world_region_jungle,
+    rr_world_region_swamp,
+    rr_world_region_nether,
+    rr_world_region_bridge
 };
 
 enum rr_rarity_id
@@ -262,6 +276,7 @@ struct rr_maze_grid
 #endif
     uint8_t value;
     float difficulty;
+    uint8_t region;
 };
 
 struct rr_spawn_zone
@@ -298,6 +313,7 @@ struct rr_maze_declaration
 RR_DECLARE_MAZE(HELL_CREEK, 80)
 RR_DECLARE_MAZE(BURROW, 4)
 RR_DECLARE_MAZE(PVP, 80)
+RR_DECLARE_MAZE(WORLD, 80)
 
 extern struct rr_maze_declaration RR_MAZES[rr_biome_id_max];
 

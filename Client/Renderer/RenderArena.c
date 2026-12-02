@@ -42,6 +42,8 @@ void render_background(struct rr_component_player_info *player_info,
     double bottomY =
         player_info->lerp_camera_y + renderer->height / (2 * scale) + extra;
 
+    struct rr_component_arena *arena =
+        rr_simulation_get_arena(this->simulation, player_info->arena);
 #define GRID_SIZE (512.0f)
     double newLeftX = floorf(leftX / GRID_SIZE) * GRID_SIZE;
     double newTopY = floorf(topY / GRID_SIZE) * GRID_SIZE;
@@ -59,8 +61,31 @@ void render_background(struct rr_component_player_info *player_info,
             rr_renderer_translate(renderer, newLeftX + GRID_SIZE / 2,
                                   currY + GRID_SIZE / 2);
             rr_renderer_scale(renderer, (GRID_SIZE + 2) / 256);
-            if (this->selected_biome == rr_biome_id_hell_creek ||
-                this->selected_biome == rr_biome_id_pvp)
+            if (arena->biome == rr_biome_id_world)
+            {
+                int32_t x = (newLeftX + GRID_SIZE / 2) /
+                            RR_MAZES[rr_biome_id_world].grid_size;
+                int32_t y = (currY + GRID_SIZE / 2) /
+                            RR_MAZES[rr_biome_id_world].grid_size;
+                uint8_t region = rr_world_region_water;
+                if (x >= 0 && y >= 0 &&
+                    x < RR_MAZES[rr_biome_id_world].maze_dim &&
+                    y < RR_MAZES[rr_biome_id_world].maze_dim)
+                    region = RR_MAZE_WORLD[y][x].region;
+                static uint32_t const region_colors[rr_world_region_bridge + 1] = {
+                    0xff466a8a, 0xffb69b71, 0xffc7e9ff, 0xff31513b,
+                    0xffe6c45f, 0xff26823c, 0xff527b5a, 0xffa83232,
+                    0xff9a8060,
+                };
+                if (region > rr_world_region_bridge)
+                    region = rr_world_region_water;
+                rr_renderer_reset_color_filter(renderer);
+                rr_renderer_add_color_filter(renderer,
+                                             region_colors[region], 0.35f);
+                rr_renderer_draw_tile_hell_creek(renderer, tile_index);
+            }
+            else if (this->selected_biome == rr_biome_id_hell_creek ||
+                     this->selected_biome == rr_biome_id_pvp)
                 rr_renderer_draw_tile_hell_creek(renderer, tile_index);
             else
                 rr_renderer_draw_tile_garden(renderer, tile_index);
@@ -69,8 +94,6 @@ void render_background(struct rr_component_player_info *player_info,
     }
 
 #undef GRID_SIZE
-    struct rr_component_arena *arena =
-        rr_simulation_get_arena(this->simulation, player_info->arena);
     float grid_size = RR_MAZES[arena->biome].grid_size;
     uint32_t maze_dim = RR_MAZES[arena->biome].maze_dim;
     struct rr_maze_grid *grid = RR_MAZES[arena->biome].maze;
