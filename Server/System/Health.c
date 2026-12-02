@@ -277,7 +277,7 @@ static uint8_t damage_effect(struct rr_simulation *simulation, EntityIdx target,
         struct rr_component_physical *physical =
             rr_simulation_get_physical(simulation, target);
         if (mob->id == rr_mob_id_pachycephalosaurus &&
-            mob->rarity >= rr_rarity_id_exotic &&
+            mob->rarity >= rr_rarity_id_ultra &&
             physical->pachy_stun_ticks == 0)
             physical->pachy_stun_ticks = 125;
     }

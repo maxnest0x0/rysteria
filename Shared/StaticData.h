@@ -106,6 +106,12 @@ enum rr_world_region_id
     rr_world_region_jungle,
     rr_world_region_swamp,
     rr_world_region_nether,
+    rr_world_region_ashlands,
+    rr_world_region_crystal_caves,
+    rr_world_region_skylands,
+    rr_world_region_voidlands,
+    rr_world_region_divine_gardens,
+    rr_world_region_cosmic_expanse,
     rr_world_region_bridge
 };
 
@@ -117,8 +123,11 @@ enum rr_rarity_id
     rr_rarity_id_epic,
     rr_rarity_id_legendary,
     rr_rarity_id_mythic,
-    rr_rarity_id_exotic,
-    rr_rarity_id_ultimate,
+    rr_rarity_id_ultra,
+    rr_rarity_id_super,
+    rr_rarity_id_omega,
+    rr_rarity_id_god,
+    rr_rarity_id_cosmas,
     rr_rarity_id_max
 };
 
@@ -313,7 +322,7 @@ struct rr_maze_declaration
 RR_DECLARE_MAZE(HELL_CREEK, 80)
 RR_DECLARE_MAZE(BURROW, 4)
 RR_DECLARE_MAZE(PVP, 80)
-RR_DECLARE_MAZE(WORLD, 80)
+RR_DECLARE_MAZE(WORLD, 300)
 
 extern struct rr_maze_declaration RR_MAZES[rr_biome_id_max];
 

@@ -182,7 +182,7 @@ void tick_ai_trex(EntityIdx entity, struct rr_simulation *simulation)
         if (ai->ticks_until_next_action == 0)
         {
             if (rr_simulation_get_mob(simulation, entity)->rarity >=
-                rr_rarity_id_exotic)
+                rr_rarity_id_ultra)
                 ai->ai_state = rr_ai_state_exotic_special;
             ai->ticks_until_next_action = 15;
         }
@@ -267,7 +267,7 @@ void tick_ai_pteranodon(EntityIdx entity, struct rr_simulation *simulation)
             predict(delta, physical2->velocity,
                     (ai->has_prediction ||
                      rr_simulation_get_mob(simulation, entity)->rarity >=
-                         rr_rarity_id_exotic) *
+                         rr_rarity_id_ultra) *
                         20); // make this less op
         rr_component_physical_set_angle(physical, rr_vector_theta(&prediction));
         if (rr_vector_magnitude_cmp(&delta, 500) == 1)
@@ -279,7 +279,7 @@ void tick_ai_pteranodon(EntityIdx entity, struct rr_simulation *simulation)
         if (ai->ticks_until_next_action == 0)
         {
             if (rr_simulation_get_mob(simulation, entity)->rarity >=
-                    rr_rarity_id_exotic &&
+                    rr_rarity_id_ultra &&
                 rr_frand() < 0.2)
             {
                 ai->ai_state = rr_ai_state_exotic_special;
@@ -440,7 +440,7 @@ void tick_ai_ornithomimus(EntityIdx entity, struct rr_simulation *simulation)
         struct rr_vector target_pos = {physical->x, physical->y};
         rr_vector_sub(&delta, &target_pos);
         if (rr_simulation_get_mob(simulation, entity)->rarity >=
-                rr_rarity_id_exotic ||
+                rr_rarity_id_ultra ||
             rr_simulation_has_petal(simulation, ai->target_entity) ||
             ai->ai_type == rr_ai_type_aggro)
             physical->bearing_angle = rr_vector_theta(&delta);
@@ -496,7 +496,7 @@ void tick_ai_ankylosaurus(EntityIdx entity, struct rr_simulation *simulation)
         if (rr_vector_magnitude_cmp(&delta, 100 + physical->radius) == -1)
         {
             ai->ai_state = (rr_simulation_get_mob(simulation, entity)->rarity >=
-                                rr_rarity_id_exotic &&
+                                rr_rarity_id_ultra &&
                             rr_frand() < 0.2)
                                ? rr_ai_state_exotic_special
                                : rr_ai_state_charging;

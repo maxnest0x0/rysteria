@@ -25,6 +25,65 @@
 #include <Client/Simulation.h>
 #include <Shared/Crypto.h>
 
+static void render_plains_flower(struct rr_renderer *renderer, float x, float y,
+                                 float size, uint32_t petal_color)
+{
+    struct rr_renderer_context_state state;
+    rr_renderer_context_state_init(renderer, &state);
+    rr_renderer_translate(renderer, x, y);
+    rr_renderer_reset_color_filter(renderer);
+
+    rr_renderer_set_stroke(renderer, 0xff477d2f);
+    rr_renderer_set_line_width(renderer, 1.2f * size);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_move_to(renderer, 0, size);
+    rr_renderer_line_to(renderer, 0, 6 * size);
+    rr_renderer_stroke(renderer);
+
+    rr_renderer_set_fill(renderer, 0xff55923a);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_ellipse(renderer, -1.5f * size, 4 * size, 1.8f * size,
+                        0.8f * size);
+    rr_renderer_ellipse(renderer, 1.5f * size, 5 * size, 1.8f * size,
+                        0.8f * size);
+    rr_renderer_fill(renderer);
+
+    static float const petal_x[] = {0, 1.8f, 1.1f, -1.1f, -1.8f};
+    static float const petal_y[] = {-1.8f, -0.6f, 1.4f, 1.4f, -0.6f};
+    rr_renderer_set_fill(renderer, petal_color);
+    for (uint8_t i = 0; i < sizeof petal_x / sizeof petal_x[0]; ++i)
+    {
+        rr_renderer_begin_path(renderer);
+        rr_renderer_arc(renderer, petal_x[i] * size, petal_y[i] * size,
+                        1.45f * size);
+        rr_renderer_fill(renderer);
+    }
+
+    rr_renderer_set_fill(renderer, 0xffffd34e);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_arc(renderer, 0, 0, 0.9f * size);
+    rr_renderer_fill(renderer);
+    rr_renderer_context_state_free(renderer, &state);
+}
+
+static void render_plains_flowers(struct rr_renderer *renderer, uint32_t seed)
+{
+    static uint32_t const petal_colors[] = {
+        0xfffff1cf, 0xffffa6bd, 0xfff8f8e8, 0xffb6e2ff,
+    };
+    for (uint32_t i = 0; i < 3; ++i)
+    {
+        uint32_t flower_seed = rr_get_hash(seed + i * 0x9e3779b9);
+        float x = (int32_t)(flower_seed % 181) - 90;
+        float y = (int32_t)((flower_seed >> 8) % 181) - 90;
+        float size = 0.8f + ((flower_seed >> 16) % 4) * 0.08f;
+        uint32_t color =
+            petal_colors[(flower_seed >> 24) % (sizeof petal_colors /
+                                                 sizeof petal_colors[0])];
+        render_plains_flower(renderer, x, y, size, color);
+    }
+}
+
 void render_background(struct rr_component_player_info *player_info,
                        struct rr_game *this)
 {
@@ -52,10 +111,10 @@ void render_background(struct rr_component_player_info *player_info,
     {
         for (double currY = newTopY; currY < bottomY; currY += GRID_SIZE)
         {
-            uint32_t tile_index =
-                rr_get_hash((uint32_t)(((newLeftX + 8192) / GRID_SIZE + 1) *
-                                       ((currY + 8192) / GRID_SIZE + 2))) %
-                3;
+            uint32_t tile_seed = rr_get_hash(
+                (uint32_t)(((newLeftX + 8192) / GRID_SIZE + 1) *
+                           ((currY + 8192) / GRID_SIZE + 2)));
+            uint32_t tile_index = tile_seed % 3;
             struct rr_renderer_context_state state;
             rr_renderer_context_state_init(renderer, &state);
             rr_renderer_translate(renderer, newLeftX + GRID_SIZE / 2,
@@ -73,16 +132,22 @@ void render_background(struct rr_component_player_info *player_info,
                     y < RR_MAZES[rr_biome_id_world].maze_dim)
                     region = RR_MAZE_WORLD[y][x].region;
                 static uint32_t const region_colors[rr_world_region_bridge + 1] = {
-                    0xff466a8a, 0xffb69b71, 0xffc7e9ff, 0xff31513b,
+                    0xff466a8a, 0xff7fbd4b, 0xffc7e9ff, 0xff31513b,
                     0xffe6c45f, 0xff26823c, 0xff527b5a, 0xffa83232,
-                    0xff9a8060,
+                    0xffd8543a, 0xff3ec9d3, 0xff7b74e8, 0xff49306d,
+                    0xfff0d978, 0xffd14cff, 0xff9a8060,
                 };
                 if (region > rr_world_region_bridge)
                     region = rr_world_region_water;
                 rr_renderer_reset_color_filter(renderer);
-                rr_renderer_add_color_filter(renderer,
-                                             region_colors[region], 0.35f);
                 rr_renderer_draw_tile_hell_creek(renderer, tile_index);
+                rr_renderer_set_fill(
+                    renderer, (region_colors[region] & 0x00ffffff) |
+                                  0xc0000000);
+                rr_renderer_begin_path(renderer);
+                rr_renderer_fill_rect(renderer, -128, -128, 256, 256);
+                if (region == rr_world_region_hub)
+                    render_plains_flowers(renderer, tile_seed);
             }
             else if (this->selected_biome == rr_biome_id_hell_creek ||
                      this->selected_biome == rr_biome_id_pvp)

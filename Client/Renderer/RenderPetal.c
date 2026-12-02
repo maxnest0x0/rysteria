@@ -46,13 +46,13 @@ void rr_component_petal_render(EntityIdx entity, struct rr_game *game,
                             physical->radius / 15);
         rr_renderer_fill(renderer);
     }
-    if (petal->rarity >= rr_rarity_id_exotic)
+    if (petal->rarity >= rr_rarity_id_ultra)
     {
         struct rr_particle_manager *particle_manager =
             petal->id != rr_petal_id_meteor
                 ? &game->default_particle_manager
                 : &game->foreground_particle_manager;
-        float exotic_coeff = petal->rarity == rr_rarity_id_exotic ? 0.5 : 1;
+        float ultra_coeff = petal->rarity == rr_rarity_id_ultra ? 0.5 : 1;
         float size_coeff =
             physical->on_title_screen ? physical->radius / 20 : 1;
         float colorful_coeff = petal->id == rr_petal_id_fireball ||
@@ -78,12 +78,12 @@ void rr_component_petal_render(EntityIdx entity, struct rr_game *game,
             particle->y += vector.y;
         }
         rr_vector_from_polar(&particle->velocity,
-                             (3 + 2 * rr_frand()) * exotic_coeff * size_coeff,
+                             (3 + 2 * rr_frand()) * ultra_coeff * size_coeff,
                              2 * M_PI * rr_frand());
         particle->friction = 0.9;
-        particle->size = (3 + 2 * rr_frand()) * exotic_coeff * size_coeff;
+        particle->size = (3 + 2 * rr_frand()) * ultra_coeff * size_coeff;
         particle->opacity = (0.3 + 0.2 * rr_frand()) *
-                                exotic_coeff * colorful_coeff;
+                                ultra_coeff * colorful_coeff;
         particle->disappearance = physical->on_title_screen ? 4 : 6;
         particle->color = 0xffffffff;
         if (petal->id == rr_petal_id_fireball)

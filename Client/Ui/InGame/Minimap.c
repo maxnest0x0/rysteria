@@ -34,8 +34,9 @@ static uint8_t previous_biome = 255;
 static uint8_t previous_rarity_mode = 255;
 static uint8_t minimap_rarity_mode;
 static uint32_t const world_region_colors[rr_world_region_bridge + 1] = {
-    0xff466a8a, 0xffb69b71, 0xffc7e9ff, 0xff31513b, 0xffe6c45f,
-    0xff26823c, 0xff527b5a, 0xffa83232, 0xff9a8060,
+    0xff466a8a, 0xff7fbd4b, 0xffc7e9ff, 0xff31513b, 0xffe6c45f,
+    0xff26823c, 0xff527b5a, 0xffa83232, 0xffd8543a, 0xff3ec9d3,
+    0xff7b74e8, 0xff49306d, 0xfff0d978, 0xffd14cff, 0xff9a8060,
 };
 
 static void minimap_set_tile_fill(struct rr_renderer *renderer, uint8_t biome,
@@ -58,7 +59,7 @@ static void minimap_set_tile_fill(struct rr_renderer *renderer, uint8_t biome,
                     ? 0.3
                     : 0.5;
         uint8_t rarity = rarity_mode
-                             ? (uint8_t)((fmaxf(difficulty, 1) + 7) / 8) - 1
+                             ? (uint8_t)((fmaxf(difficulty, 1) + 7) / 8)
                              : (uint8_t)(difficulty / 8);
         if (rarity >= rr_rarity_id_max)
             rarity = rr_rarity_id_max - 1;
@@ -93,7 +94,7 @@ static void minimap_set_tile_fill(struct rr_renderer *renderer, uint8_t biome,
                         minimap_rarity_mode)                                   \
                     {                                                          \
                         uint8_t rarity = (uint8_t)(                            \
-                            (fmaxf(difficulty, 1) + 7) / 8) - 1;               \
+                            (fmaxf(difficulty, 1) + 7) / 8);               \
                         if (rarity >= rr_rarity_id_max)                        \
                             rarity = rr_rarity_id_max - 1;                     \
                         rr_renderer_set_fill(renderer,                         \
@@ -317,8 +318,9 @@ static void world_map_draw_region_labels(struct rr_renderer *renderer,
                                          uint32_t maze_dim, float texture_size)
 {
     static char const *labels[rr_world_region_bridge + 1] = {
-        NULL, "Hub", "Snow", "Taiga", "Desert", "Jungle", "Swamp",
-        "Nether", NULL,
+        NULL, "Plains", "Snow", "Taiga", "Desert", "Jungle", "Swamp",
+        "Nether", "Ashlands", "Crystal Caves", "Skylands", "Voidlands",
+        "Divine Gardens", "Cosmic Expanse", NULL,
     };
     float x_sum[rr_world_region_bridge + 1] = {0};
     float y_sum[rr_world_region_bridge + 1] = {0};
@@ -368,19 +370,7 @@ static void world_map_on_render(struct rr_ui_element *this,
         rr_simulation_get_arena(game->simulation, game->player_info->arena);
     uint32_t maze_dim = RR_MAZES[arena->biome].maze_dim;
     struct rr_maze_grid *grid = RR_MAZES[arena->biome].maze;
-    uint8_t rarity_mask = 0;
-    for (uint32_t i = 0; i < maze_dim * maze_dim; ++i)
-        if (grid[i].value == 1)
-        {
-            float difficulty = fmaxf(grid[i].difficulty, 1);
-            uint8_t rarity = (uint8_t)((difficulty + 7) / 8) - 1;
-            if (rarity >= rr_rarity_id_max)
-                rarity = rr_rarity_id_max - 1;
-            rarity_mask |= 1u << rarity;
-        }
-    uint8_t rarity_count = 0;
-    for (uint8_t i = 0; i < rr_rarity_id_max; ++i)
-        rarity_count += (rarity_mask >> i) & 1;
+    uint8_t rarity_count = rr_rarity_id_max;
     uint8_t columns = this->abs_width >= 600 ? 4 : 2;
     uint8_t rows = (rarity_count + columns - 1) / columns;
     if (rows == 0)
@@ -446,8 +436,6 @@ static void world_map_on_render(struct rr_ui_element *this,
     uint8_t rarity_index = 0;
     for (uint8_t rarity = 0; rarity < rr_rarity_id_max; ++rarity)
     {
-        if (!(rarity_mask & (1u << rarity)))
-            continue;
         uint8_t column = rarity_index % columns;
         uint8_t row = rarity_index / columns;
         float x = -panel_width / 2 + 24 + column * legend_column_width;
