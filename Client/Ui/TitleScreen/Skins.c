@@ -139,6 +139,191 @@ static struct rr_ui_element *skin_option_init(uint8_t skin_id,
     return this;
 }
 
+static void render_skin_preview_head(struct rr_renderer *renderer,
+                                     uint8_t santa_skin)
+{
+    struct rr_renderer_context_state state;
+    rr_renderer_context_state_init(renderer, &state);
+    rr_renderer_translate(renderer, -126, 5);
+
+    rr_renderer_set_stroke(renderer, santa_skin ? 0xffbd8a52 : 0xffcfbb50);
+    rr_renderer_set_line_width(renderer, 2);
+    rr_renderer_set_fill(renderer, santa_skin ? 0xffffd6a0 : 0xffffe763);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_arc(renderer, 0, 0, 24);
+    rr_renderer_fill(renderer);
+    rr_renderer_stroke(renderer);
+
+    rr_renderer_set_fill(renderer, 0xff222222);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_ellipse(renderer, -7, -5, 2.5f, 5);
+    rr_renderer_ellipse(renderer, 7, -5, 2.5f, 5);
+    rr_renderer_fill(renderer);
+
+    if (santa_skin)
+    {
+        rr_renderer_set_fill(renderer, 0xfff5f2e8);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_move_to(renderer, -17, 0);
+        rr_renderer_quadratic_curve_to(renderer, -15, 9, -11, 16);
+        rr_renderer_quadratic_curve_to(renderer, -6, 22, 0, 20);
+        rr_renderer_quadratic_curve_to(renderer, 6, 22, 11, 16);
+        rr_renderer_quadratic_curve_to(renderer, 15, 9, 17, 0);
+        rr_renderer_quadratic_curve_to(renderer, 10, 7, 5, 5);
+        rr_renderer_quadratic_curve_to(renderer, 0, 12, -5, 5);
+        rr_renderer_quadratic_curve_to(renderer, -10, 7, -17, 0);
+        rr_renderer_fill(renderer);
+
+        rr_renderer_begin_path(renderer);
+        rr_renderer_move_to(renderer, -2, 4);
+        rr_renderer_quadratic_curve_to(renderer, -9, 0, -15, 4);
+        rr_renderer_quadratic_curve_to(renderer, -11, 10, -3, 9);
+        rr_renderer_line_to(renderer, -2, 4);
+        rr_renderer_move_to(renderer, 2, 4);
+        rr_renderer_quadratic_curve_to(renderer, 9, 0, 15, 4);
+        rr_renderer_quadratic_curve_to(renderer, 11, 10, 3, 9);
+        rr_renderer_line_to(renderer, 2, 4);
+        rr_renderer_fill(renderer);
+
+        rr_renderer_set_fill(renderer, 0xffd85e53);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_arc(renderer, 0, 2, 3);
+        rr_renderer_fill(renderer);
+
+        rr_renderer_set_fill(renderer, 0xffc72b35);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_move_to(renderer, -13, -18);
+        rr_renderer_line_to(renderer, -9, -32);
+        rr_renderer_quadratic_curve_to(renderer, -2, -39, 6, -36);
+        rr_renderer_line_to(renderer, 13, -18);
+        rr_renderer_line_to(renderer, -13, -18);
+        rr_renderer_fill(renderer);
+        rr_renderer_set_fill(renderer, 0xfff7f5eb);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_round_rect(renderer, -15, -22, 30, 7, 3);
+        rr_renderer_fill(renderer);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_arc(renderer, 6, -37, 4);
+        rr_renderer_fill(renderer);
+    }
+    else
+    {
+        rr_renderer_set_stroke(renderer, 0xff222222);
+        rr_renderer_set_line_width(renderer, 1.5f);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_move_to(renderer, -6, 10);
+        rr_renderer_quadratic_curve_to(renderer, 0, 15, 6, 10);
+        rr_renderer_stroke(renderer);
+    }
+    rr_renderer_context_state_free(renderer, &state);
+}
+
+static void skin_preview_on_render(struct rr_ui_element *this,
+                                   struct rr_game *game)
+{
+    struct rr_renderer *renderer = game->renderer;
+    struct rr_renderer_context_state state;
+    uint8_t santa_skin = game->cache.skin_id == rr_skin_id_santa;
+    rr_renderer_context_state_init(renderer, &state);
+    rr_renderer_scale(renderer, renderer->scale);
+
+    rr_renderer_set_fill(renderer, 0xff172c3c);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_round_rect(renderer, -this->abs_width / 2,
+                           -this->abs_height / 2, this->abs_width,
+                           this->abs_height, 11);
+    rr_renderer_fill(renderer);
+    rr_renderer_set_stroke(renderer, santa_skin ? 0xff88c9d0 : 0xff607487);
+    rr_renderer_set_line_width(renderer, 1.5f);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_round_rect(renderer, -this->abs_width / 2,
+                           -this->abs_height / 2, this->abs_width,
+                           this->abs_height, 11);
+    rr_renderer_stroke(renderer);
+
+    static float const flake_x[] = {-158, -91, -28, 57, 91, 166};
+    static float const flake_y[] = {-22, 30, -30, 31, -22, 20};
+    for (uint8_t i = 0; i < sizeof flake_x / sizeof flake_x[0]; ++i)
+    {
+        rr_renderer_set_fill(renderer, 0x80e5f5ff);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_arc(renderer, flake_x[i], flake_y[i], 2);
+        rr_renderer_fill(renderer);
+    }
+
+    render_skin_preview_head(renderer, santa_skin);
+
+    struct rr_renderer_context_state tree_state;
+    rr_renderer_context_state_init(renderer, &tree_state);
+    rr_renderer_translate(renderer, 151, 34);
+    rr_renderer_scale(renderer, 0.28f);
+    rr_renderer_set_fill(renderer, 0xff765039);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_fill_rect(renderer, -5, -4, 10, 18);
+    rr_renderer_set_fill(renderer, 0xff176c48);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_move_to(renderer, 0, -152);
+    rr_renderer_line_to(renderer, -26, -92);
+    rr_renderer_line_to(renderer, 26, -92);
+    rr_renderer_line_to(renderer, 0, -152);
+    rr_renderer_move_to(renderer, 0, -112);
+    rr_renderer_line_to(renderer, -39, -43);
+    rr_renderer_line_to(renderer, 39, -43);
+    rr_renderer_line_to(renderer, 0, -112);
+    rr_renderer_move_to(renderer, 0, -68);
+    rr_renderer_line_to(renderer, -48, -4);
+    rr_renderer_line_to(renderer, 48, -4);
+    rr_renderer_line_to(renderer, 0, -68);
+    rr_renderer_fill(renderer);
+    rr_renderer_set_fill(renderer, 0xffffd66b);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_arc(renderer, 0, -158, 7);
+    rr_renderer_fill(renderer);
+    rr_renderer_set_fill(renderer, 0xffff5359);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_arc(renderer, -20, -40, 5);
+    rr_renderer_arc(renderer, 18, -70, 5);
+    rr_renderer_fill(renderer);
+    rr_renderer_set_fill(renderer, 0xff5ed4ed);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_arc(renderer, -10, -95, 5);
+    rr_renderer_fill(renderer);
+    rr_renderer_context_state_free(renderer, &tree_state);
+
+    rr_renderer_set_text_align(renderer, 0);
+    rr_renderer_set_text_baseline(renderer, 1);
+    rr_renderer_set_text_size(renderer, 15);
+    rr_renderer_set_fill(renderer, santa_skin ? 0xffffe0a1 : 0xffe5eff6);
+    rr_renderer_fill_text(renderer, santa_skin ? "SANTA CLAUS" : "CLASSIC LOOK",
+                          -88, -7);
+    rr_renderer_set_text_size(renderer, 11);
+    rr_renderer_set_fill(renderer, 0xffb5c8d6);
+    rr_renderer_fill_text(renderer,
+                          santa_skin ? "Red cap + snowy beard"
+                                     : "Original Rysteria style",
+                          -88, 14);
+
+    rr_renderer_set_fill(renderer, 0xff146247);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_arc(renderer, -83, 31, 3);
+    rr_renderer_fill(renderer);
+    rr_renderer_set_text_size(renderer, 10);
+    rr_renderer_set_fill(renderer, 0xffa5e8a1);
+    rr_renderer_fill_text(renderer, "PREVIEW", -75, 34);
+
+    rr_renderer_context_state_free(renderer, &state);
+}
+
+static struct rr_ui_element *skin_preview_init()
+{
+    struct rr_ui_element *this = rr_ui_element_init();
+    this->abs_width = this->width = 366;
+    this->abs_height = this->height = 94;
+    this->on_render = skin_preview_on_render;
+    this->prevent_on_event = 1;
+    return this;
+}
+
 struct rr_ui_element *rr_ui_skins_container_init()
 {
     struct rr_ui_element *this = rr_ui_pad(
@@ -148,17 +333,15 @@ struct rr_ui_element *rr_ui_skins_container_init()
                     rr_ui_v_container_init(
                         rr_ui_container_init(), 14, 8,
                         rr_ui_text_init("Choose Your Skin", 26, 0xffffffff),
-                        rr_ui_text_init(
-                            "Your choice is shared with other players.", 15,
-                            0xffc7d3de),
+                        rr_ui_text_init("Preview your look", 15, 0xffc7d3de),
+                        skin_preview_init(),
                         rr_ui_h_container_init(
                             rr_ui_container_init(), 0, 12,
                             skin_option_init(rr_skin_id_classic, "Classic"),
                             skin_option_init(rr_skin_id_santa, "Santa Claus"),
                             NULL),
                         rr_ui_text_init(
-                            "Santa's red hat and beard appear in the "
-                            "Minecraft world.",
+                            "Your selected look is shared with other players.",
                             14, 0xffa5e8a1),
                         NULL),
                     0),

@@ -98,6 +98,7 @@ set(SRCS
     Ui/TitleScreen/Settings.c
     Ui/TitleScreen/Skins.c
     Ui/TitleScreen/Squad.c
+    Ui/TitleScreen/WinterPreview.c
     Ui/Slider.c
     Ui/Text.c
     Ui/TextInput.c

@@ -428,6 +428,7 @@ void rr_game_init(struct rr_game *this)
     this->window->h_justify = this->window->v_justify = 1;
     this->window->resizeable = 0;
     this->window->on_event = window_on_event;
+    rr_ui_container_add_element(this->window, rr_ui_winter_preview_init());
 
     strcpy(this->rivet_account.name, "Guest");
     strcpy(this->rivet_account.token, "");
