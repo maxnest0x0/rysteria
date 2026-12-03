@@ -78,6 +78,15 @@ void rr_game_select_skin(struct rr_game *this, uint8_t skin_id)
     rr_game_cache_data(this);
     if (this->simulation_ready)
     {
+        if (this->player_info != NULL &&
+            this->player_info->flower_id != RR_NULL_ENTITY &&
+            rr_simulation_has_flower(
+                this->simulation,
+                (EntityIdx)this->player_info->flower_id))
+            rr_simulation_get_flower(
+                this->simulation,
+                (EntityIdx)this->player_info->flower_id)
+                ->skin_id = skin_id;
         this->skin_update_sent = 0;
         rr_game_send_skin_update(this);
     }

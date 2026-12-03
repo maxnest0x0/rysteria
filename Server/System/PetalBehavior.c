@@ -632,6 +632,8 @@ static void petal_modifiers(struct rr_simulation *simulation,
     uint8_t rot_count = 0;
     float bone_diminish_factor = 1;
     float feather_diminish_factor = 1;
+    float speed_diminish_factor = 1;
+    float sight_diminish_factor = 1;
     float magnet_diminish_factor = 1;
     float third_eye_diminish_factor = 1;
     float crest_diminish_factor = 1;
@@ -663,6 +665,18 @@ static void petal_modifiers(struct rr_simulation *simulation,
             physical->acceleration_scale +=
                 (0.05 + 0.025 * slot->rarity) * feather_diminish_factor;
             feather_diminish_factor *= 0.5;
+        }
+        else if (data->id == rr_petal_id_loot_001)
+        {
+            physical->acceleration_scale +=
+                (0.04 + 0.015 * slot->rarity) * speed_diminish_factor;
+            speed_diminish_factor *= 0.5;
+        }
+        else if (data->id == rr_petal_id_loot_002)
+        {
+            fov_bonus +=
+                (0.08 + 0.015 * slot->rarity) * sight_diminish_factor;
+            sight_diminish_factor *= 0.5;
         }
         else if (data->id == rr_petal_id_crest)
         {
