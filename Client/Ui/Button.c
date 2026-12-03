@@ -27,6 +27,45 @@
 
 #include <Shared/pb.h>
 
+void rr_ui_button_background(struct rr_ui_element *this, struct rr_game *game)
+{
+    struct rr_renderer *renderer = game->renderer;
+    float filter = renderer->state.filter.amount;
+    uint8_t hovered = rr_ui_mouse_over(this, game);
+    uint32_t surface = this->fill;
+
+    if (surface == 0 || (surface & 0x00ffffff) == 0x00888888 ||
+        (surface & 0x00ffffff) == 0)
+        surface = 0xe51d2b39;
+    else if ((surface >> 24) < 0xc0)
+        surface = (surface & 0x00ffffff) | 0xe0000000;
+
+    rr_renderer_scale(renderer, renderer->scale);
+    rr_renderer_set_fill(renderer, 0x70000000);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_round_rect(renderer, -this->abs_width / 2,
+                           -this->abs_height / 2 + 2, this->abs_width,
+                           this->abs_height, 8);
+    rr_renderer_fill(renderer);
+
+    rr_renderer_set_fill(renderer, surface);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_round_rect(renderer, -this->abs_width / 2,
+                           -this->abs_height / 2, this->abs_width,
+                           this->abs_height, 8);
+    rr_renderer_fill(renderer);
+
+    rr_renderer_set_stroke(renderer,
+                           hovered ? 0xffa5e8a1 : 0xff607487);
+    rr_renderer_set_line_width(renderer, hovered ? 2 : 1);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_round_rect(renderer, -this->abs_width / 2,
+                           -this->abs_height / 2, this->abs_width,
+                           this->abs_height, 8);
+    rr_renderer_stroke(renderer);
+    renderer->state.filter.amount = filter;
+}
+
 static void button_on_event(struct rr_ui_element *this, struct rr_game *game)
 {
     struct rr_ui_labeled_button_metadata *data = this->data;
@@ -49,20 +88,7 @@ static void labeled_button_on_render(struct rr_ui_element *this,
         15 + rr_renderer_get_text_size(data->text) * this->abs_height / 2;
     if (this->abs_width < this->abs_height)
         this->abs_width = this->abs_height;
-    rr_renderer_scale(renderer, renderer->scale);
-    rr_renderer_set_fill(renderer, this->fill);
-    rr_renderer_set_line_width(renderer, this->abs_height / 8);
-    rr_renderer_begin_path(renderer);
-    rr_renderer_round_rect(renderer, -this->abs_width / 2,
-                           -this->abs_height / 2, this->abs_width,
-                           this->abs_height, 6);
-    rr_renderer_fill(renderer);
-    if (this->fill >= 0xff000000)
-    {
-        rr_renderer_add_color_filter(renderer, 0xff000000, 0.2);
-        rr_renderer_set_stroke(renderer, this->fill);
-        rr_renderer_stroke(renderer);
-    }
+    rr_ui_button_background(this, game);
     rr_renderer_set_text_baseline(renderer, 1);
     rr_renderer_set_text_align(renderer, 1);
     renderer->state.filter.amount = 0;

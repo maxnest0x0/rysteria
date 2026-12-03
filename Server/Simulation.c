@@ -167,7 +167,8 @@ void rr_simulation_init(struct rr_simulation *this)
     arena->biome = RR_GLOBAL_BIOME;
     rr_component_arena_spatial_hash_init(arena, this);
     if (arena->biome == rr_biome_id_world)
-        set_respawn_zone(arena, 20, 17);
+        set_respawn_zone(arena, RR_WORLD_RESPAWN_ZONE_X,
+                         RR_WORLD_RESPAWN_ZONE_Y);
     else
         set_respawn_zone(arena, SPAWN_ZONE_X, SPAWN_ZONE_Y);
     set_spawn_zones();

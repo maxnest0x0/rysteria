@@ -122,6 +122,13 @@ static void mob_button_count_on_render(struct rr_ui_element *this,
     rr_renderer_fill_text(renderer, (char const *)&out, 0, 0);
 }
 
+static uint8_t mob_button_should_show(struct rr_ui_element *this,
+                                     struct rr_game *game)
+{
+    struct mob_button_metadata *data = this->data;
+    return game->cache.mob_kills[data->id][data->rarity] != 0;
+}
+
 static struct rr_ui_element *mob_button_init(uint8_t id, uint8_t rarity)
 {
     struct rr_ui_element *this = rr_ui_element_init();
@@ -133,6 +140,7 @@ static struct rr_ui_element *mob_button_init(uint8_t id, uint8_t rarity)
     this->on_secondary_render = mob_button_count_on_render;
     this->on_event = mob_button_on_event;
     this->animate = mob_button_animate;
+    this->should_show = mob_button_should_show;
     this->data = data;
     return this;
 }
@@ -161,8 +169,8 @@ static void mob_container_animate(struct rr_ui_element *this,
 struct rr_ui_element *rr_ui_mob_container_init()
 {
     struct rr_ui_element *this = rr_ui_2d_container_init(
-        rr_rarity_id_max, rr_mob_id_edmontosaurus + 1, 15, 15);
-    for (uint8_t id = 0; id <= rr_mob_id_edmontosaurus; ++id)
+        rr_rarity_id_max, rr_mob_id_max, 12, 12);
+    for (uint8_t id = 0; id < rr_mob_id_max; ++id)
         for (uint8_t rarity = 0; rarity < rr_rarity_id_max; ++rarity)
             rr_ui_container_add_element(this, mob_button_init(id, rarity));
     rr_ui_set_background(this, 0x00000000);
@@ -170,12 +178,11 @@ struct rr_ui_element *rr_ui_mob_container_init()
         rr_ui_pad(rr_ui_set_justify(
                       rr_ui_v_container_init(
                           rr_ui_container_init(), 10, 10,
-                          rr_ui_text_init("Mob Gallery", 24, 0xffffffff),
-                          rr_ui_scroll_container_init(this, 400), NULL),
+                          rr_ui_text_init("Mob Gallery", 28, 0xffffffff),
+                          rr_ui_scroll_container_init(this, 460), NULL),
                       -1, 1),
                   10),
-        0x40ffffff);
-    // rr_ui_container_refactor(c);
+        0xe51a2634);
     c->x += 60 + 10;
     c->animate = mob_container_animate;
     c->should_show = mob_container_should_show;
@@ -188,15 +195,7 @@ static void mob_toggle_toggle_on_render(struct rr_ui_element *this,
     struct rr_renderer *renderer = game->renderer;
     if (game->focused == this)
         renderer->state.filter.amount = 0.2;
-    rr_renderer_scale(renderer, renderer->scale);
-    rr_renderer_set_fill(renderer, this->fill);
-    renderer->state.filter.amount += 0.2;
-    rr_renderer_set_stroke(renderer, this->fill);
-    rr_renderer_set_line_width(renderer, 6);
-    rr_renderer_begin_path(renderer);
-    rr_renderer_round_rect(renderer, -this->width / 2, -this->height / 2,
-                           this->width, this->height, 6);
-    rr_renderer_fill(renderer);
+    rr_ui_button_background(this, game);
     rr_renderer_set_fill(renderer, 0xffffffff);
     rr_renderer_begin_path(renderer);
     rr_renderer_move_to(renderer, 5.129797, -6.181861999999999);

@@ -38,7 +38,8 @@ enum rr_game_menu
     rr_game_menu_account,
     rr_game_menu_dev_squad_panel,
     rr_game_menu_world_map,
-    rr_game_menu_changelog
+    rr_game_menu_changelog,
+    rr_game_menu_skins
 };
 
 enum rr_game_cursor
@@ -96,6 +97,7 @@ struct rr_game_cache
     uint32_t mob_kills[rr_mob_id_max][rr_rarity_id_max];
     struct rr_id_rarity_pair loadout[RR_MAX_SLOT_COUNT * 2];
     uint8_t use_mouse;
+    uint8_t skin_id;
     uint8_t displaying_debug_information;
     uint8_t tint_petals;
     uint8_t screen_shake;
@@ -225,6 +227,7 @@ struct rr_game
     uint8_t account_linked : 1;
     uint8_t is_dev : 1;
     uint8_t text_input_focused : 1;
+    uint8_t skin_update_sent : 1;
     uint8_t socket_error;
     uint8_t menu_open;
     uint8_t ticks_until_text_cache;
@@ -243,6 +246,8 @@ void rr_game_init(struct rr_game *);
 void rr_game_tick(struct rr_game *, float);
 void rr_game_connect_socket(struct rr_game *);
 void rr_game_select_biome(struct rr_game *, uint8_t);
+void rr_game_select_skin(struct rr_game *, uint8_t);
+void rr_game_send_skin_update(struct rr_game *);
 void rr_simulation_read_binary(struct rr_game *, struct proto_bug *);
 void rr_write_dev_cheat_packets(struct rr_game *, uint8_t);
 

@@ -113,6 +113,7 @@ void rr_simulation_read_binary(struct rr_game *game, struct proto_bug *encoder)
     this->game_over = proto_bug_read_uint8(encoder, "game over");
     game->flower_dead = game->player_info->flower_id == RR_NULL_ENTITY ||
                         is_dead_flower(this, game->player_info->flower_id);
+    rr_game_send_skin_update(game);
     this->updated_this_tick = 1;
 }
 

@@ -54,6 +54,35 @@
 #include <Shared/pb.h>
 #include <Shared/MagicNumber.h>
 
+void rr_game_send_skin_update(struct rr_game *this)
+{
+    if (this->skin_update_sent || !this->socket_ready ||
+        !this->simulation_ready || this->player_info == NULL ||
+        this->player_info->flower_id == RR_NULL_ENTITY)
+        return;
+
+    struct proto_bug encoder;
+    proto_bug_init(&encoder, RR_OUTGOING_PACKET);
+    proto_bug_write_uint8(&encoder, this->socket.quick_verification, "qv");
+    proto_bug_write_uint8(&encoder, rr_serverbound_skin_update, "header");
+    proto_bug_write_uint8(&encoder, this->cache.skin_id, "skin id");
+    rr_websocket_send(&this->socket, encoder.current - encoder.start);
+    this->skin_update_sent = 1;
+}
+
+void rr_game_select_skin(struct rr_game *this, uint8_t skin_id)
+{
+    if (skin_id >= rr_skin_id_max)
+        return;
+    this->cache.skin_id = skin_id;
+    rr_game_cache_data(this);
+    if (this->simulation_ready)
+    {
+        this->skin_update_sent = 0;
+        rr_game_send_skin_update(this);
+    }
+}
+
 static void rr_game_validate_loadout(struct rr_game *this)
 {
     memset(this->loadout_counts, 0, sizeof this->loadout_counts);
@@ -187,7 +216,7 @@ static void rr_game_autocraft_tick(struct rr_game *this, float delta)
     if (!this->crafting_data.autocraft || this->crafting_data.animation > 0 ||
         this->crafting_data.autocraft_animation > 0)
         return;
-    for (uint8_t id = 1; id <= rr_petal_id_meteor; ++id)
+    for (uint8_t id = 1; id < rr_petal_id_max; ++id)
     {
         uint32_t sum = 0;
         for (uint8_t rarity = 0; rarity < rr_rarity_id_max; ++rarity)
@@ -428,6 +457,7 @@ void rr_game_init(struct rr_game *this)
             rr_ui_set_justify(
                 rr_ui_h_container_init(rr_ui_container_init(), 10, 10,
                     rr_ui_gardn_toggle_button_init(),
+                    rr_ui_skins_toggle_button_init(),
                     rr_ui_changelog_toggle_button_init(),
                     rr_ui_github_toggle_button_init(),
                     rr_ui_discord_toggle_button_init(),
@@ -670,6 +700,7 @@ void rr_game_init(struct rr_game *this)
     rr_ui_container_add_element(this->window, rr_ui_container_add_element(rr_ui_account_container_init(this), close_menu_button_init(25))->container);
     rr_ui_container_add_element(this->window, rr_ui_container_add_element(rr_ui_dev_panel_container_init(this), close_menu_button_init(25))->container);
     rr_ui_container_add_element(this->window, rr_ui_container_add_element(rr_ui_changelog_container_init(), close_menu_button_init(25))->container);
+    rr_ui_container_add_element(this->window, rr_ui_container_add_element(rr_ui_skins_container_init(), close_menu_button_init(25))->container);
 
     this->link_account_tooltip = rr_ui_container_add_element(
         this->window,
@@ -1003,6 +1034,7 @@ void rr_game_websocket_on_event_function(enum rr_websocket_event_type type,
                         &this->foreground_particle_manager);
                     rr_write_dev_cheat_packets(this, 1);
                     this->simulation_ready = 1;
+                    this->skin_update_sent = 0;
                 }
                 rr_simulation_read_binary(this, &encoder);
             }

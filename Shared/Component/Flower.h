@@ -34,6 +34,7 @@ struct rr_component_flower
     EntityIdx parent_id;
     uint8_t dead;
     uint8_t face_flags;
+    uint8_t skin_id;
     uint8_t crest_count;
     uint8_t third_eye_count;
     RR_SERVER_ONLY(uint8_t protocol_state;)
@@ -64,6 +65,7 @@ RR_CLIENT_ONLY(void rr_component_flower_read(struct rr_component_flower *,
                                              struct proto_bug *);)
 
 RR_DECLARE_PUBLIC_FIELD(flower, uint8_t, face_flags)
+RR_DECLARE_PUBLIC_FIELD(flower, uint8_t, skin_id)
 RR_DECLARE_PUBLIC_FIELD(flower, uint32_t, level)
 RR_DECLARE_PUBLIC_FIELD(flower, float, eye_angle)
 RR_DECLARE_PUBLIC_FIELD(flower, uint8_t, crest_count)

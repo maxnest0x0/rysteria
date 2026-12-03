@@ -32,14 +32,7 @@ static void close_button_on_render(struct rr_ui_element *this,
                                    struct rr_game *game)
 {
     struct rr_renderer *renderer = game->renderer;
-    rr_renderer_scale(renderer, renderer->scale);
-    if (rr_ui_mouse_over(this, game))
-        rr_renderer_add_color_filter(renderer, 0xff000000, 0.2);
-    rr_renderer_set_fill(renderer, this->fill);
-    rr_renderer_round_rect(renderer, -this->abs_width / 2,
-                           -this->abs_height / 2, this->abs_width,
-                           this->abs_height, this->abs_height / 4);
-    rr_renderer_fill(renderer);
+    rr_ui_button_background(this, game);
     rr_renderer_set_line_width(renderer, this->abs_width / 6);
     rr_renderer_set_line_cap(renderer, 1);
     rr_renderer_set_stroke(renderer, 0xcfffffff);
@@ -70,14 +63,7 @@ static void message_button_on_render(struct rr_ui_element *this,
                                      struct rr_game *game)
 {
     struct rr_renderer *renderer = game->renderer;
-    rr_renderer_scale(renderer, renderer->scale);
-    if (rr_ui_mouse_over(this, game))
-        rr_renderer_add_color_filter(renderer, 0xff000000, 0.2);
-    rr_renderer_set_fill(renderer, this->fill);
-    rr_renderer_round_rect(renderer, -this->abs_width / 2,
-                           -this->abs_height / 2, this->abs_width,
-                           this->abs_height, this->abs_height / 4);
-    rr_renderer_fill(renderer);
+    rr_ui_button_background(this, game);
     rr_renderer_set_fill(renderer, 0xcfffffff);
     rr_renderer_scale(renderer, 4.0 / 3);
     rr_renderer_begin_path(renderer);
@@ -115,14 +101,7 @@ static void owner_button_on_render(struct rr_ui_element *this,
                                    struct rr_game *game)
 {
     struct rr_renderer *renderer = game->renderer;
-    rr_renderer_scale(renderer, renderer->scale);
-    if (rr_ui_mouse_over(this, game))
-        rr_renderer_add_color_filter(renderer, 0xff000000, 0.2);
-    rr_renderer_set_fill(renderer, this->fill);
-    rr_renderer_round_rect(renderer, -this->abs_width / 2,
-                           -this->abs_height / 2, this->abs_width,
-                           this->abs_height, this->abs_height / 4);
-    rr_renderer_fill(renderer);
+    rr_ui_button_background(this, game);
     rr_renderer_set_fill(renderer, 0xcfffffff);
     rr_renderer_scale(renderer, 4.0 / 3);
     rr_renderer_begin_path(renderer);

@@ -77,7 +77,7 @@ static uint8_t can_craft(struct rr_game *game)
 
 static uint8_t can_autocraft(struct rr_game *game)
 {
-    for (uint8_t id = 1; id <= rr_petal_id_meteor; ++id)
+    for (uint8_t id = 1; id < rr_petal_id_max; ++id)
     {
         uint32_t sum = 0;
         for (uint8_t rarity = 0; rarity < rr_rarity_id_max; ++rarity)
@@ -510,6 +510,16 @@ static void crafting_inventory_button_animate(struct rr_ui_element *this,
         rr_lerp(data->secondary_animation, count == 0, 12 * game->lerp_delta);
 }
 
+static uint8_t crafting_inventory_button_should_show(
+    struct rr_ui_element *this, struct rr_game *game)
+{
+    struct crafting_inventory_button_metadata *data = this->data;
+    return rr_game_get_adjusted_inventory_count(game, data->id, data->rarity) ||
+           (game->crafting_data.crafting_id == data->id &&
+            game->crafting_data.crafting_rarity == data->rarity &&
+            game->crafting_data.count > 0);
+}
+
 static void crafting_inventory_button_on_event(struct rr_ui_element *this,
                                                struct rr_game *game)
 {
@@ -633,7 +643,7 @@ struct rr_ui_element *crafting_inventory_button_init(uint8_t id, uint8_t rarity)
     this->abs_height = this->height = 50;
     this->on_render = crafting_inventory_button_on_render;
     this->on_secondary_render = crafting_inventory_button_count_on_render;
-    this->should_show = rr_ui_always_show;
+    this->should_show = crafting_inventory_button_should_show;
     this->on_event = crafting_inventory_button_on_event;
     this->animate = crafting_inventory_button_animate;
     return this;
@@ -673,7 +683,7 @@ struct rr_ui_element *rr_ui_crafting_container_init(struct rr_game *game)
 {
     struct rr_ui_element *this =
         rr_ui_2d_container_init(rr_rarity_id_max, 6, 15, 15);
-    for (uint8_t id = 1; id <= rr_petal_id_meteor; ++id)
+    for (uint8_t id = 1; id < rr_petal_id_max; ++id)
         for (uint8_t rarity = 0; rarity < rr_rarity_id_max; ++rarity)
             rr_ui_container_add_element(
                 this, crafting_inventory_button_init(id, rarity));
@@ -727,15 +737,7 @@ static void crafting_toggle_on_render(struct rr_ui_element *this,
     struct rr_renderer *renderer = game->renderer;
     if (game->focused == this)
         renderer->state.filter.amount = 0.2;
-    rr_renderer_scale(renderer, renderer->scale);
-    rr_renderer_set_fill(renderer, this->fill);
-    renderer->state.filter.amount += 0.2;
-    rr_renderer_set_stroke(renderer, this->fill);
-    rr_renderer_set_line_width(renderer, 6);
-    rr_renderer_begin_path(renderer);
-    rr_renderer_round_rect(renderer, -this->width / 2, -this->height / 2,
-                           this->width, this->height, 6);
-    rr_renderer_fill(renderer);
+    rr_ui_button_background(this, game);
     rr_renderer_set_fill(renderer, 0xffffffff);
     rr_renderer_begin_path(renderer);
     rr_renderer_move_to(renderer, -24.73884514, -4.406824);

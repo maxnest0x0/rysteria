@@ -22,6 +22,7 @@
 #include <Client/Game.h>
 #include <Client/Renderer/Renderer.h>
 #include <Client/Simulation.h>
+#include <Shared/StaticData.h>
 
 void rr_component_flower_render(EntityIdx entity, struct rr_game *game,
                                 struct rr_simulation *simulation)
@@ -31,6 +32,7 @@ void rr_component_flower_render(EntityIdx entity, struct rr_game *game,
         rr_simulation_get_physical(simulation, entity);
     struct rr_component_flower *flower =
         rr_simulation_get_flower(simulation, entity);
+    uint8_t santa_skin = flower->skin_id == rr_skin_id_santa;
     struct rr_renderer_context_state state;
     rr_renderer_add_color_filter(
         renderer, 0xffff0000,
@@ -40,8 +42,9 @@ void rr_component_flower_render(EntityIdx entity, struct rr_game *game,
     rr_renderer_scale(renderer, 1 + physical->deletion_animation * 0.5);
     rr_renderer_scale(renderer, physical->radius / 25);
     rr_renderer_rotate(renderer, physical->lerp_angle);
-    rr_renderer_set_stroke(renderer, 0xffcfbb50);
-    rr_renderer_set_fill(renderer, 0xffffe763);
+    rr_renderer_set_stroke(renderer,
+                           santa_skin ? 0xffbd8a52 : 0xffcfbb50);
+    rr_renderer_set_fill(renderer, santa_skin ? 0xffffd6a0 : 0xffffe763);
     rr_renderer_set_line_width(renderer, 3);
     rr_renderer_begin_path(renderer);
     rr_renderer_arc(renderer, 0, 0, 25);
@@ -88,23 +91,58 @@ void rr_component_flower_render(EntityIdx entity, struct rr_game *game,
         rr_renderer_fill(renderer);
         rr_renderer_context_state_free(renderer, &state);
     }
-    rr_renderer_begin_path(renderer);
-    rr_renderer_move_to(renderer, -6, 10);
-    rr_renderer_quadratic_curve_to(renderer, 0, flower->lerp_mouth, 6, 10);
-    rr_renderer_stroke(renderer);
-    if (flower->lerp_mouth <= 8 && !flower->dead &&
-        renderer->state.global_alpha > 0.5)
+    if (santa_skin && !flower->dead)
     {
         rr_renderer_context_state_init(renderer, &state);
-        rr_renderer_translate(renderer, 0, -flower->lerp_mouth - 7.8);
-        rr_renderer_set_fill(renderer, 0xffffe763);
+        rr_renderer_set_fill(renderer, 0xfff5f2e8);
         rr_renderer_begin_path(renderer);
-        rr_renderer_move_to(renderer, -12, 0);
-        rr_renderer_line_to(renderer, 12, 0);
-        rr_renderer_line_to(renderer, 0, 6);
-        rr_renderer_line_to(renderer, -12, 0);
+        rr_renderer_move_to(renderer, -17, 0);
+        rr_renderer_quadratic_curve_to(renderer, -15, 9, -11, 16);
+        rr_renderer_quadratic_curve_to(renderer, -6, 23, 0, 21);
+        rr_renderer_quadratic_curve_to(renderer, 6, 23, 11, 16);
+        rr_renderer_quadratic_curve_to(renderer, 15, 9, 17, 0);
+        rr_renderer_quadratic_curve_to(renderer, 10, 7, 5, 5);
+        rr_renderer_quadratic_curve_to(renderer, 0, 12, -5, 5);
+        rr_renderer_quadratic_curve_to(renderer, -10, 7, -17, 0);
+        rr_renderer_fill(renderer);
+
+        rr_renderer_begin_path(renderer);
+        rr_renderer_move_to(renderer, -2, 4);
+        rr_renderer_quadratic_curve_to(renderer, -9, 0, -15, 4);
+        rr_renderer_quadratic_curve_to(renderer, -11, 10, -3, 9);
+        rr_renderer_line_to(renderer, -2, 4);
+        rr_renderer_move_to(renderer, 2, 4);
+        rr_renderer_quadratic_curve_to(renderer, 9, 0, 15, 4);
+        rr_renderer_quadratic_curve_to(renderer, 11, 10, 3, 9);
+        rr_renderer_line_to(renderer, 2, 4);
+        rr_renderer_fill(renderer);
+
+        rr_renderer_set_fill(renderer, 0xffd85e53);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_arc(renderer, 0, 2, 3.5f);
         rr_renderer_fill(renderer);
         rr_renderer_context_state_free(renderer, &state);
+    }
+    else if (!santa_skin)
+    {
+        rr_renderer_begin_path(renderer);
+        rr_renderer_move_to(renderer, -6, 10);
+        rr_renderer_quadratic_curve_to(renderer, 0, flower->lerp_mouth, 6, 10);
+        rr_renderer_stroke(renderer);
+        if (flower->lerp_mouth <= 8 && !flower->dead &&
+            renderer->state.global_alpha > 0.5)
+        {
+            rr_renderer_context_state_init(renderer, &state);
+            rr_renderer_translate(renderer, 0, -flower->lerp_mouth - 7.8);
+            rr_renderer_set_fill(renderer, 0xffffe763);
+            rr_renderer_begin_path(renderer);
+            rr_renderer_move_to(renderer, -12, 0);
+            rr_renderer_line_to(renderer, 12, 0);
+            rr_renderer_line_to(renderer, 0, 6);
+            rr_renderer_line_to(renderer, -12, 0);
+            rr_renderer_fill(renderer);
+            rr_renderer_context_state_free(renderer, &state);
+        }
     }
     if (flower->crest_count)
     {
@@ -142,5 +180,34 @@ void rr_component_flower_render(EntityIdx entity, struct rr_game *game,
             }
             rr_renderer_context_state_free(renderer, &state);
         }
+    }
+    if (santa_skin)
+    {
+        rr_renderer_context_state_init(renderer, &state);
+        rr_renderer_set_fill(renderer, 0xffc72b35);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_move_to(renderer, -13, -18);
+        rr_renderer_line_to(renderer, -9, -32);
+        rr_renderer_quadratic_curve_to(renderer, -2, -39, 6, -36);
+        rr_renderer_line_to(renderer, 13, -18);
+        rr_renderer_line_to(renderer, -13, -18);
+        rr_renderer_fill(renderer);
+
+        rr_renderer_set_fill(renderer, 0xfff7f5eb);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_round_rect(renderer, -15, -22, 30, 7, 3);
+        rr_renderer_fill(renderer);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_arc(renderer, 6, -37, 4);
+        rr_renderer_fill(renderer);
+
+        rr_renderer_set_stroke(renderer, 0xffff9696);
+        rr_renderer_set_line_width(renderer, 1.5f);
+        rr_renderer_set_fill(renderer, 0xffe95b5b);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_move_to(renderer, -7, -29);
+        rr_renderer_quadratic_curve_to(renderer, -2, -35, 3, -34);
+        rr_renderer_stroke(renderer);
+        rr_renderer_context_state_free(renderer, &state);
     }
 }

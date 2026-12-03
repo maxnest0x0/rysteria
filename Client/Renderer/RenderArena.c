@@ -24,6 +24,7 @@
 #include <Client/Renderer/Renderer.h>
 #include <Client/Simulation.h>
 #include <Shared/Crypto.h>
+#include <Shared/StaticData.h>
 
 static void render_plains_flower(struct rr_renderer *renderer, float x, float y,
                                  float size, uint32_t petal_color)
@@ -81,6 +82,131 @@ static void render_plains_flowers(struct rr_renderer *renderer, uint32_t seed)
             petal_colors[(flower_seed >> 24) % (sizeof petal_colors /
                                                  sizeof petal_colors[0])];
         render_plains_flower(renderer, x, y, size, color);
+    }
+}
+
+static void render_christmas_tree(struct rr_renderer *renderer, float x,
+                                  float y)
+{
+    struct rr_renderer_context_state state;
+    rr_renderer_context_state_init(renderer, &state);
+    rr_renderer_translate(renderer, x, y);
+    rr_renderer_set_global_alpha(renderer, 1);
+
+    rr_renderer_set_fill(renderer, 0x60404d55);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_ellipse(renderer, 0, 3, 43, 13);
+    rr_renderer_fill(renderer);
+
+    rr_renderer_set_fill(renderer, 0xff75452e);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_fill_rect(renderer, -7, -15, 14, 22);
+
+    rr_renderer_set_fill(renderer, 0xff17663e);
+    rr_renderer_set_stroke(renderer, 0xff124d32);
+    rr_renderer_set_line_width(renderer, 2);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_move_to(renderer, 0, -112);
+    rr_renderer_line_to(renderer, -45, -15);
+    rr_renderer_line_to(renderer, 45, -15);
+    rr_renderer_line_to(renderer, 0, -112);
+    rr_renderer_fill(renderer);
+    rr_renderer_stroke(renderer);
+
+    rr_renderer_set_fill(renderer, 0xff20834b);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_move_to(renderer, 0, -137);
+    rr_renderer_line_to(renderer, -34, -48);
+    rr_renderer_line_to(renderer, 34, -48);
+    rr_renderer_line_to(renderer, 0, -137);
+    rr_renderer_fill(renderer);
+    rr_renderer_stroke(renderer);
+
+    rr_renderer_set_fill(renderer, 0xff2d9957);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_move_to(renderer, 0, -158);
+    rr_renderer_line_to(renderer, -23, -83);
+    rr_renderer_line_to(renderer, 23, -83);
+    rr_renderer_line_to(renderer, 0, -158);
+    rr_renderer_fill(renderer);
+    rr_renderer_stroke(renderer);
+
+    rr_renderer_set_stroke(renderer, 0xffffd66b);
+    rr_renderer_set_line_width(renderer, 2.5f);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_move_to(renderer, -28, -55);
+    rr_renderer_quadratic_curve_to(renderer, 0, -42, 28, -55);
+    rr_renderer_move_to(renderer, -21, -86);
+    rr_renderer_quadratic_curve_to(renderer, 0, -75, 21, -86);
+    rr_renderer_stroke(renderer);
+
+    static float const ornament_x[] = {-24, -10, 9, 25, -17, 15, 0};
+    static float const ornament_y[] = {-51, -69, -57, -42, -93, -96, -119};
+    static uint32_t const ornament_colors[] = {
+        0xffe64a4a, 0xff55c7e8, 0xffffd34e, 0xffe64a4a,
+        0xffffd34e, 0xffed5c96, 0xff55c7e8,
+    };
+    for (uint8_t i = 0; i < sizeof ornament_x / sizeof ornament_x[0]; ++i)
+    {
+        rr_renderer_set_fill(renderer, ornament_colors[i]);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_arc(renderer, ornament_x[i], ornament_y[i], 4);
+        rr_renderer_fill(renderer);
+    }
+
+    rr_renderer_set_fill(renderer, 0xffffd34e);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_move_to(renderer, 0, -169);
+    rr_renderer_line_to(renderer, 3, -161);
+    rr_renderer_line_to(renderer, 11, -160);
+    rr_renderer_line_to(renderer, 5, -155);
+    rr_renderer_line_to(renderer, 7, -147);
+    rr_renderer_line_to(renderer, 0, -151);
+    rr_renderer_line_to(renderer, -7, -147);
+    rr_renderer_line_to(renderer, -5, -155);
+    rr_renderer_line_to(renderer, -11, -160);
+    rr_renderer_line_to(renderer, -3, -161);
+    rr_renderer_line_to(renderer, 0, -169);
+    rr_renderer_fill(renderer);
+
+    rr_renderer_set_fill(renderer, 0xfff5f8f2);
+    rr_renderer_begin_path(renderer);
+    rr_renderer_ellipse(renderer, -20, -32, 13, 3);
+    rr_renderer_ellipse(renderer, 17, -63, 10, 2.5f);
+    rr_renderer_ellipse(renderer, -11, -103, 8, 2);
+    rr_renderer_fill(renderer);
+    rr_renderer_context_state_free(renderer, &state);
+}
+
+static void render_winter_snowfall(struct rr_renderer *renderer,
+                                   struct rr_component_player_info *player_info,
+                                   struct rr_game *game)
+{
+    static float time;
+    time = fmodf(time + game->lerp_delta, 10000);
+
+    float view_width =
+        renderer->width / (player_info->lerp_camera_fov * renderer->scale);
+    float view_height =
+        renderer->height / (player_info->lerp_camera_fov * renderer->scale);
+    float left = player_info->lerp_camera_x - view_width / 2;
+    float top = player_info->lerp_camera_y - view_height / 2;
+
+    rr_renderer_set_global_alpha(renderer, 0.9f);
+    rr_renderer_reset_color_filter(renderer);
+    for (uint8_t i = 0; i < 32; ++i)
+    {
+        uint32_t seed = rr_get_hash((uint32_t)i * 0x9e3779b9u + 23);
+        float x = left + (seed & 0xffff) * (view_width / 65535.0f);
+        float base_y = ((seed >> 16) & 0xffff) * (view_height / 65535.0f);
+        float speed = 42 + (i % 5) * 9;
+        float y = top + fmodf(base_y + time * speed, view_height);
+        float radius = 1.7f + (seed % 4) * 0.65f;
+
+        rr_renderer_set_fill(renderer, i % 4 == 0 ? 0xd8eaffff : 0xbfffffff);
+        rr_renderer_begin_path(renderer);
+        rr_renderer_arc(renderer, x, y, radius);
+        rr_renderer_fill(renderer);
     }
 }
 
@@ -148,6 +274,9 @@ void render_background(struct rr_component_player_info *player_info,
                 rr_renderer_fill_rect(renderer, -128, -128, 256, 256);
                 if (region == rr_world_region_hub)
                     render_plains_flowers(renderer, tile_seed);
+                rr_renderer_set_fill(renderer, 0x28eaf5ff);
+                rr_renderer_begin_path(renderer);
+                rr_renderer_fill_rect(renderer, -128, -128, 256, 256);
             }
             else if (this->selected_biome == rr_biome_id_hell_creek ||
                      this->selected_biome == rr_biome_id_pvp)
@@ -214,6 +343,16 @@ void render_background(struct rr_component_player_info *player_info,
                 rr_renderer_fill_text(renderer, pos, nx * grid_size, currY * grid_size);
             }
         }
+
+    if (arena->biome == rr_biome_id_world)
+    {
+        float world_grid_size = RR_MAZES[rr_biome_id_world].grid_size;
+        render_christmas_tree(
+            renderer,
+            (2 * RR_WORLD_RESPAWN_ZONE_X + 1.65f) * world_grid_size,
+            (2 * RR_WORLD_RESPAWN_ZONE_Y + 0.35f) * world_grid_size);
+        render_winter_snowfall(renderer, player_info, this);
+    }
 }
 
 void rr_component_arena_render(EntityIdx entity, struct rr_game *this,

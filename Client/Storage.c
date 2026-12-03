@@ -165,6 +165,7 @@ void rr_game_cache_data(struct rr_game *this)
     rr_binary_encoder_write_uint8(&encoder, this->cache.disable_leave_hotkey);
     rr_binary_encoder_write_uint8(&encoder, this->selected_biome);
     rr_binary_encoder_write_varuint(&encoder, this->dev_flag);
+    rr_binary_encoder_write_uint8(&encoder, this->cache.skin_id);
     rr_local_storage_store_bytes("rrolf_account_data", encoder.start,
                                  encoder.at - encoder.start);
 }
@@ -172,7 +173,8 @@ void rr_game_cache_data(struct rr_game *this)
 void rr_game_cache_load(struct rr_game *this)
 {
     struct rr_binary_encoder decoder;
-    rr_local_storage_get_bytes("rrolf_account_data", storage_buf2);
+    uint32_t cache_size =
+        rr_local_storage_get_bytes("rrolf_account_data", storage_buf2);
     rr_binary_encoder_init(&decoder, (uint8_t *)storage_buf2);
     READ_LOADOUT;
     GET_ID_RARITY(&decoder, this->inventory);
@@ -187,4 +189,8 @@ void rr_game_cache_load(struct rr_game *this)
         rr_binary_encoder_read_uint8(&decoder) & 1;
     this->selected_biome = rr_binary_encoder_read_uint8(&decoder);
     this->dev_flag = rr_binary_encoder_read_varuint(&decoder);
+    if (decoder.at - decoder.start < cache_size)
+        this->cache.skin_id = rr_binary_encoder_read_uint8(&decoder);
+    if (this->cache.skin_id >= rr_skin_id_max)
+        this->cache.skin_id = rr_skin_id_classic;
 }

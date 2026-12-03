@@ -145,6 +145,7 @@ void rr_ui_no_focus(struct rr_ui_element *, struct rr_game *);
 void rr_ui_default_animate(struct rr_ui_element *, struct rr_game *);
 void rr_ui_scale_animate(struct rr_ui_element *, struct rr_game *);
 void rr_ui_instant_hide_animate(struct rr_ui_element *, struct rr_game *);
+void rr_ui_button_background(struct rr_ui_element *, struct rr_game *);
 struct rr_ui_element *rr_ui_link_toggle(struct rr_ui_element *,
                                         uint8_t (*)(struct rr_ui_element *,
                                                     struct rr_game *));
@@ -217,6 +218,8 @@ extern struct rr_ui_element *rr_ui_settings_toggle_button_init();
 extern struct rr_ui_element *rr_ui_account_toggle_button_init();
 extern struct rr_ui_element *rr_ui_changelog_toggle_button_init();
 extern struct rr_ui_element *rr_ui_changelog_container_init();
+extern struct rr_ui_element *rr_ui_skins_toggle_button_init();
+extern struct rr_ui_element *rr_ui_skins_container_init();
 
 extern struct rr_ui_element *rr_ui_discord_toggle_button_init();
 extern struct rr_ui_element *rr_ui_github_toggle_button_init();

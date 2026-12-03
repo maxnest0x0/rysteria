@@ -53,6 +53,7 @@ enum rr_serverbound_packet_header
     rr_serverbound_chat,
     rr_serverbound_chat_block,
     rr_serverbound_dev_cheat,
+    rr_serverbound_skin_update,
 };
 
 enum rr_clientbound_packet_header
@@ -95,6 +96,16 @@ enum rr_biome_id
     rr_biome_id_beehive,
     rr_biome_id_max
 };
+
+enum rr_skin_id
+{
+    rr_skin_id_classic,
+    rr_skin_id_santa,
+    rr_skin_id_max
+};
+
+#define RR_WORLD_RESPAWN_ZONE_X 20
+#define RR_WORLD_RESPAWN_ZONE_Y 17
 
 enum rr_world_region_id
 {

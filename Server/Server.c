@@ -36,6 +36,7 @@
 #include <Shared/Binary.h>
 #include <Shared/Bitset.h>
 #include <Shared/Component/Physical.h>
+#include <Shared/Component/Flower.h>
 #include <Shared/Crypto.h>
 #include <Shared/Rivet.h>
 #include <Shared/Utilities.h>
@@ -668,6 +669,22 @@ static int handle_lws_event(struct rr_server *this, struct lws *ws,
                                                     &this->simulation, pos - 1);
                 pos = proto_bug_read_uint8(&encoder, "petal switch");
             }
+            break;
+        }
+        case rr_serverbound_skin_update:
+        {
+            uint8_t skin_id = proto_bug_read_uint8(&encoder, "skin id");
+            if (skin_id >= rr_skin_id_max || client->player_info == NULL ||
+                client->player_info->flower_id == RR_NULL_ENTITY)
+                break;
+            EntityIdx flower_id =
+                (EntityIdx)client->player_info->flower_id;
+            if (!rr_simulation_entity_alive(&this->simulation, flower_id) ||
+                !rr_simulation_has_flower(&this->simulation, flower_id))
+                break;
+            rr_component_flower_set_skin_id(
+                rr_simulation_get_flower(&this->simulation, flower_id),
+                skin_id);
             break;
         }
         case rr_serverbound_squad_join:
