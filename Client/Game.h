@@ -95,6 +95,7 @@ struct rr_game_chat
 struct rr_game_cache
 {
     double experience;
+    uint64_t r_currency;
     uint32_t mob_kills[rr_mob_id_max][rr_rarity_id_max];
     struct rr_id_rarity_pair loadout[RR_MAX_SLOT_COUNT * 2];
     uint8_t use_mouse;

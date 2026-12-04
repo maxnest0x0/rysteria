@@ -168,6 +168,7 @@ void rr_game_cache_data(struct rr_game *this)
     rr_binary_encoder_write_uint8(&encoder, this->cache.skin_id);
     rr_binary_encoder_write_uint8(&encoder, this->cache.owned_skins[rr_skin_id_classic]);
     rr_binary_encoder_write_uint8(&encoder, this->cache.owned_skins[rr_skin_id_santa]);
+    rr_binary_encoder_write_varuint(&encoder, this->cache.r_currency);
     rr_local_storage_store_bytes("rrolf_account_data", encoder.start,
                                  encoder.at - encoder.start);
 }
@@ -199,5 +200,7 @@ void rr_game_cache_load(struct rr_game *this)
         this->cache.owned_skins[rr_skin_id_classic] = rr_binary_encoder_read_uint8(&decoder);
     if (decoder.at - decoder.start < cache_size)
         this->cache.owned_skins[rr_skin_id_santa] = rr_binary_encoder_read_uint8(&decoder);
+    if (decoder.at - decoder.start < cache_size)
+        this->cache.r_currency = rr_binary_encoder_read_varuint(&decoder);
     this->cache.owned_skins[rr_skin_id_classic] = 1;
 }

@@ -11,12 +11,16 @@
 #include <Client/Renderer/Renderer.h>
 #include <Client/Storage.h>
 #include <Client/Ui/Engine.h>
+#include <Shared/pb.h>
 #include <Shared/StaticData.h>
 
 struct shop_product_metadata
 {
+    uint8_t type;
     uint8_t skin_id;
-    uint32_t xp_price;
+    uint8_t petal_id;
+    uint8_t rarity;
+    uint64_t price;
     char const *name;
     char const *description;
 };
@@ -85,9 +89,13 @@ static void shop_product_on_render(struct rr_ui_element *this,
 {
     struct shop_product_metadata *product = this->data;
     struct rr_renderer *renderer = game->renderer;
-    uint8_t owned = game->cache.owned_skins[product->skin_id];
-    uint8_t equipped = game->cache.skin_id == product->skin_id;
-    uint8_t affordable = game->cache.experience >= product->xp_price;
+    uint8_t owned = product->type == 0
+                        ? game->cache.owned_skins[product->skin_id]
+                        : 1;
+    uint8_t equipped = product->type == 0
+                           ? game->cache.skin_id == product->skin_id
+                           : 0;
+    uint8_t affordable = game->cache.r_currency >= product->price;
 
     uint32_t background = equipped ? 0xff286b4f : 0xe51d2b39;
     if (game->focused == this && !equipped)
@@ -99,6 +107,16 @@ static void shop_product_on_render(struct rr_ui_element *this,
     rr_renderer_set_text_baseline(renderer, 1);
     rr_renderer_set_fill(renderer, 0xffffffff);
     rr_renderer_set_stroke(renderer, 0xff222222);
+
+    if (product->type == 1)
+    {
+        struct rr_renderer_context_state state;
+        rr_renderer_context_state_init(renderer, &state);
+        rr_renderer_scale(renderer, renderer->scale * 0.48f);
+        rr_renderer_translate(renderer, 0, -12);
+        rr_renderer_draw_petal(renderer, product->petal_id, product->rarity);
+        rr_renderer_context_state_free(renderer, &state);
+    }
 
     rr_renderer_set_text_size(renderer, 20);
     rr_renderer_set_line_width(renderer, 2.0f);
@@ -114,12 +132,12 @@ static void shop_product_on_render(struct rr_ui_element *this,
     char status[32];
     if (equipped)
         snprintf(status, sizeof status, "EQUIPPED");
-    else if (owned)
+    else if (owned && product->type == 0)
         snprintf(status, sizeof status, "OWNED - EQUIP");
     else if (affordable)
-        snprintf(status, sizeof status, "UNLOCK FOR %u XP", product->xp_price);
+        snprintf(status, sizeof status, "BUY FOR %llu R", (unsigned long long)product->price);
     else
-        snprintf(status, sizeof status, "LOCKED - %u XP", product->xp_price);
+        snprintf(status, sizeof status, "NEED %llu R", (unsigned long long)product->price);
 
     rr_renderer_set_text_size(renderer, 15);
     rr_renderer_set_line_width(renderer, 1.6f);
@@ -138,29 +156,66 @@ static void shop_product_on_event(struct rr_ui_element *this,
         !(game->input_data->mouse_buttons_up_this_tick & 1))
         return;
 
-    if (game->cache.owned_skins[product->skin_id])
+    if (product->type == 0)
     {
-        rr_game_select_skin(game, product->skin_id);
+        if (game->cache.owned_skins[product->skin_id])
+        {
+            rr_game_select_skin(game, product->skin_id);
+            return;
+        }
+        if (game->cache.r_currency >= product->price)
+        {
+            game->cache.r_currency -= product->price;
+            game->cache.owned_skins[product->skin_id] = 1;
+            rr_game_select_skin(game, product->skin_id);
+            rr_game_cache_data(game);
+        }
         return;
     }
 
-    if (game->cache.experience >= product->xp_price)
-    {
-        game->cache.owned_skins[product->skin_id] = 1;
-        rr_game_select_skin(game, product->skin_id);
-        rr_game_cache_data(game);
-    }
+    if (!game->socket_ready || game->cache.r_currency < product->price)
+        return;
+    struct proto_bug encoder;
+    proto_bug_init(&encoder, RR_OUTGOING_PACKET);
+    proto_bug_write_uint8(&encoder, game->socket.quick_verification, "qv");
+    proto_bug_write_uint8(&encoder, rr_serverbound_shop_purchase, "header");
+    proto_bug_write_uint8(&encoder, product->petal_id, "shop petal id");
+    proto_bug_write_uint8(&encoder, product->rarity, "shop petal rarity");
+    rr_websocket_send(&game->socket, encoder.current - encoder.start);
 }
 
-static struct rr_ui_element *shop_product_init(uint8_t skin_id,
-                                               uint32_t xp_price,
-                                               char const *name,
-                                               char const *description)
+static struct rr_ui_element *shop_skin_init(uint8_t skin_id,
+                                            uint64_t price,
+                                            char const *name,
+                                            char const *description)
 {
     struct rr_ui_element *this = rr_ui_element_init();
     struct shop_product_metadata *product = malloc(sizeof *product);
+    product->type = 0;
     product->skin_id = skin_id;
-    product->xp_price = xp_price;
+    product->price = price;
+    product->name = name;
+    product->description = description;
+    this->data = product;
+    this->abs_width = this->width = 220;
+    this->abs_height = this->height = 140;
+    this->on_render = shop_product_on_render;
+    this->on_event = shop_product_on_event;
+    return this;
+}
+
+static struct rr_ui_element *shop_petal_init(uint8_t petal_id,
+                                             uint8_t rarity,
+                                             uint64_t price,
+                                             char const *name,
+                                             char const *description)
+{
+    struct rr_ui_element *this = rr_ui_element_init();
+    struct shop_product_metadata *product = malloc(sizeof *product);
+    product->type = 1;
+    product->petal_id = petal_id;
+    product->rarity = rarity;
+    product->price = price;
     product->name = name;
     product->description = description;
     this->data = product;
@@ -175,7 +230,7 @@ static void shop_balance_get_text(struct rr_ui_element *this,
                                   struct rr_game *game)
 {
     struct rr_ui_dynamic_text_metadata *data = this->data;
-    snprintf(data->text, 32, "Lifetime XP: %.0f", game->cache.experience);
+    snprintf(data->text, 32, "Balance: %llu R", (unsigned long long)game->cache.r_currency);
 }
 
 struct rr_ui_element *rr_ui_shop_container_init()
@@ -185,17 +240,22 @@ struct rr_ui_element *rr_ui_shop_container_init()
 
     struct rr_ui_element *products = rr_ui_h_container_init(
         rr_ui_container_init(), 0, 12,
-        shop_product_init(rr_skin_id_classic, 0, "Classic",
-                          "The original Rysteria flower"),
-        shop_product_init(rr_skin_id_santa, 500, "Santa Claus",
-                          "Festive red cap and snowy beard"),
+        shop_skin_init(rr_skin_id_classic, 0, "Classic",
+                       "The original Rysteria flower"),
+        shop_skin_init(rr_skin_id_santa, 500, "Santa Claus",
+                       "Festive red cap and snowy beard"),
+        shop_petal_init(rr_petal_id_basic, 0, 25, "Basic", "Common petal"),
+        shop_petal_init(rr_petal_id_basic, 1, 100, "Rare Basic",
+                        "Unusual basic petal"),
+        shop_petal_init(rr_petal_id_basic, 2, 500, "Epic Basic",
+                        "Epic basic petal"),
         NULL);
 
     struct rr_ui_element *content = rr_ui_set_justify(
         rr_ui_v_container_init(
             rr_ui_container_init(), 12, 12,
             rr_ui_text_init("Cosmetic Shop", 26, 0xffffffff),
-            rr_ui_text_init("Unlock looks with earned XP", 15, 0xffc7d3de),
+            rr_ui_text_init("Earn R in battle and by crafting", 15, 0xffc7d3de),
             balance,
             products,
             NULL),

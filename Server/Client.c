@@ -127,12 +127,32 @@ void rr_server_client_write_message(struct rr_server_client *this,
     // lws_write(this->socket_handle, data, size, LWS_WRITE_BINARY);
 }
 
+void rr_server_client_shop_purchase(struct rr_server_client *client,
+                                    uint8_t id, uint8_t rarity)
+{
+    if (id == 0 || id >= rr_petal_id_max || rarity >= rr_rarity_id_max - 1)
+        return;
+
+    static uint64_t SHOP_PRICES[rr_rarity_id_max - 1] = {
+        25, 100, 500, 2500, 12000, 60000, 300000, 1500000, 7500000, 37500000
+    };
+    uint64_t price = SHOP_PRICES[rarity];
+    if (client->r_currency < price)
+        return;
+
+    client->r_currency -= price;
+    ++client->inventory[id][rarity];
+    rr_server_client_write_to_api(client);
+    rr_server_client_write_account(client);
+}
+
 void rr_server_client_write_account(struct rr_server_client *client)
 {
     struct proto_bug encoder;
     proto_bug_init(&encoder, outgoing_message);
     proto_bug_write_uint8(&encoder, rr_clientbound_account_result, "header");
     proto_bug_write_float64(&encoder, client->experience, "xp");
+    proto_bug_write_varuint(&encoder, client->r_currency, "R currency");
     for (uint8_t id = 1; id < rr_petal_id_max; ++id)
         for (uint8_t rarity = 0; rarity < rr_rarity_id_max; ++rarity)
         {
@@ -220,6 +240,10 @@ void rr_server_client_craft_petal(struct rr_server_client *this,
     this->inventory[id][rarity] -= (count - now);
     this->inventory[id][rarity + 1] += success;
     this->experience += xp_gain;
+    static uint64_t CRAFT_R_GAINS[rr_rarity_id_max - 1] = {
+        1, 3, 12, 50, 250, 1200, 6000, 30000, 150000, 750000
+    };
+    this->r_currency += success * CRAFT_R_GAINS[rarity];
     uint32_t level = level_from_xp(this->experience);
     if (this->in_squad)
         rr_squad_get_client_slot(server, this)->level = level;
@@ -240,6 +264,7 @@ void rr_server_client_craft_petal(struct rr_server_client *this,
         }
     }
     rr_server_client_write_to_api(this);
+    rr_server_client_write_account(this);
 
     struct proto_bug encoder;
     proto_bug_init(&encoder, outgoing_message);
@@ -274,6 +299,7 @@ int rr_server_client_read_from_api(struct rr_server_client *this,
         this->experience = 0;
         for (uint32_t lvl = 2; lvl <= 140; ++lvl)
             this->experience += xp_to_reach_level(lvl);
+        this->r_currency = 1000000;
         for (uint8_t id = 1; id < rr_petal_id_max; ++id)
             for (uint8_t rarity = 0; rarity < rr_rarity_id_max; ++rarity)
                 this->inventory[id][rarity] = 1000;
@@ -284,6 +310,7 @@ int rr_server_client_read_from_api(struct rr_server_client *this,
     }
     this->experience = rr_binary_encoder_read_float64(encoder);
     this->pvp_points = rr_binary_encoder_read_varuint(encoder);
+    this->r_currency = rr_binary_encoder_read_varuint(encoder);
     for (uint8_t biome = 0; biome < 2; ++biome)
     {
         this->checkpoint[biome] = rr_binary_encoder_read_uint8(encoder);
@@ -330,6 +357,7 @@ void rr_server_client_write_to_api(struct rr_server_client *this)
     rr_binary_encoder_write_nt_string(&encoder, this->rivet_account.uuid);
     rr_binary_encoder_write_float64(&encoder, this->experience);
     rr_binary_encoder_write_varuint(&encoder, this->pvp_points);
+    rr_binary_encoder_write_varuint(&encoder, this->r_currency);
     for (uint8_t biome = 0; biome < 2; ++biome)
         rr_binary_encoder_write_uint8(&encoder, this->checkpoint[biome]);
     for (uint8_t id = 1; id < rr_petal_id_max; ++id)

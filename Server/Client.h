@@ -68,6 +68,7 @@ struct rr_server_client
     struct rr_component_player_info *player_info;
     struct rr_server_client_dev_cheats dev_cheats;
     double experience;
+    uint64_t r_currency;
     uint64_t pvp_points;
     float player_accel_x;
     float player_accel_y;
@@ -105,6 +106,7 @@ void rr_server_client_write_account(struct rr_server_client *);
 void rr_server_client_write_oauth2_data(struct rr_server_client *);
 void rr_server_client_craft_petal(struct rr_server_client *, struct rr_server *,
                                   uint8_t, uint8_t, uint32_t);
+void rr_server_client_shop_purchase(struct rr_server_client *, uint8_t, uint8_t);
 int rr_server_client_read_from_api(struct rr_server_client *,
                                    struct rr_binary_encoder *);
 void rr_server_client_write_to_api(struct rr_server_client *);

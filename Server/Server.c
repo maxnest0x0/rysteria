@@ -1054,6 +1054,13 @@ static int handle_lws_event(struct rr_server *this, struct lws *ws,
             rr_server_client_craft_petal(client, this, id, rarity, count);
             break;
         }
+        case rr_serverbound_shop_purchase:
+        {
+            uint8_t id = proto_bug_read_uint8(&encoder, "shop petal id");
+            uint8_t rarity = proto_bug_read_uint8(&encoder, "shop petal rarity");
+            rr_server_client_shop_purchase(client, id, rarity);
+            break;
+        }
         case rr_serverbound_chat:
         {
             if (!client->in_squad)
@@ -1663,6 +1670,7 @@ static void server_tick(struct rr_server *this)
                         uint8_t rarity =
                             client->player_info->drops_this_tick[i].rarity;
                         ++client->inventory[id][rarity];
+                        client->r_currency += (uint64_t)1 << rarity;
                     }
                     rr_server_client_write_to_api(client);
                     rr_server_client_write_account(client);

@@ -54,6 +54,7 @@ enum rr_serverbound_packet_header
     rr_serverbound_chat_block,
     rr_serverbound_dev_cheat,
     rr_serverbound_skin_update,
+    rr_serverbound_shop_purchase,
 };
 
 enum rr_clientbound_packet_header

@@ -121,6 +121,7 @@ function apply_missing_defaults(account)
         password: "",
         username: "",
         xp: 0,
+        r_currency: 0,
         petals: {"1:0": 5},
         failed_crafts: {},
         mob_gallery: {},
@@ -545,6 +546,7 @@ wss.on("connection", (ws, req) => {
                 const user = connected_clients[uuid].user;
                 user.xp = decoder.ReadFloat64();
                 user.score = decoder.ReadVarUint();
+                user.r_currency = decoder.ReadVarUint();
                 user.checkpoint = {
                     hell_creek: decoder.ReadUint8(),
                     pvp: decoder.ReadUint8(),

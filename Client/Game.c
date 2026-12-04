@@ -115,6 +115,7 @@ static void rr_game_read_account(struct rr_game *this, struct proto_bug *decoder
     memset(this->failed_crafts, 0, sizeof this->failed_crafts);
     memset(this->cache.mob_kills, 0, sizeof this->cache.mob_kills);
     this->cache.experience = proto_bug_read_float64(decoder, "xp");
+    this->cache.r_currency = proto_bug_read_varuint(decoder, "R currency");
     uint8_t id;
     while ((id = proto_bug_read_uint8(decoder, "id")))
     {
@@ -1277,6 +1278,7 @@ void rr_game_websocket_on_event_function(enum rr_websocket_event_type type,
             break;
         case rr_clientbound_account_result:
             rr_game_read_account(this, &encoder);
+            rr_game_cache_data(this);
             break;
         case rr_clientbound_craft_result:
         {
