@@ -220,6 +220,8 @@ extern struct rr_ui_element *rr_ui_changelog_toggle_button_init();
 extern struct rr_ui_element *rr_ui_changelog_container_init();
 extern struct rr_ui_element *rr_ui_skins_toggle_button_init();
 extern struct rr_ui_element *rr_ui_skins_container_init();
+extern struct rr_ui_element *rr_ui_shop_toggle_button_init();
+extern struct rr_ui_element *rr_ui_shop_container_init();
 extern struct rr_ui_element *rr_ui_winter_preview_init();
 
 extern struct rr_ui_element *rr_ui_discord_toggle_button_init();

@@ -96,6 +96,7 @@ set(SRCS
     Ui/TitleScreen/LevelBar.c
     Ui/TitleScreen/MobGallery.c
     Ui/TitleScreen/Settings.c
+    Ui/TitleScreen/Shop.c
     Ui/TitleScreen/Skins.c
     Ui/TitleScreen/Squad.c
     Ui/TitleScreen/WinterPreview.c

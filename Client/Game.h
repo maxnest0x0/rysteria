@@ -39,7 +39,8 @@ enum rr_game_menu
     rr_game_menu_dev_squad_panel,
     rr_game_menu_world_map,
     rr_game_menu_changelog,
-    rr_game_menu_skins
+    rr_game_menu_skins,
+    rr_game_menu_shop
 };
 
 enum rr_game_cursor
@@ -98,6 +99,7 @@ struct rr_game_cache
     struct rr_id_rarity_pair loadout[RR_MAX_SLOT_COUNT * 2];
     uint8_t use_mouse;
     uint8_t skin_id;
+    uint8_t owned_skins[rr_skin_id_max];
     uint8_t displaying_debug_information;
     uint8_t tint_petals;
     uint8_t screen_shake;
