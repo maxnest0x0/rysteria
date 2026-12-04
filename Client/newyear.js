@@ -4,41 +4,41 @@ if (oldTree) oldTree.remove();
 const style = document.createElement('style');
 style.textContent = `
   @keyframes treeGlow {
-    0%, 100% { filter: drop-shadow(0 0 20px rgba(46, 204, 113, 0.4)); }
-    50% { filter: drop-shadow(0 0 35px rgba(46, 204, 113, 0.8)); }
+    0%, 100% { filter: drop-shadow(0 0 25px rgba(46, 204, 113, 0.5)); }
+    50% { filter: drop-shadow(0 0 45px rgba(46, 204, 113, 0.9)); }
   }
   @keyframes starPulse {
-    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px #f1c40f); }
-    50% { transform: scale(1.15); filter: drop-shadow(0 0 22px #f39c12); }
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px #f1c40f); }
+    50% { transform: scale(1.2); filter: drop-shadow(0 0 25px #f39c12); }
   }
-  @keyframes blinkRed { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-  @keyframes blinkBlue { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
-  @keyframes blinkGold { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.2; } }
+  @keyframes blinkRed { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+  @keyframes blinkBlue { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+  @keyframes blinkGold { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.3; } }
 
   #ny-tree-container {
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    z-index: 1;
+    z-index: 9999;
     pointer-events: none;
-    opacity: 0.85;
+    opacity: 0.9;
     animation: treeGlow 4s infinite ease-in-out;
   }
   .ny-star {
     transform-origin: 150px 35px;
     animation: starPulse 2s infinite ease-in-out;
   }
-  .light-r { animation: blinkRed 1.5s infinite; }
-  .light-b { animation: blinkBlue 1.8s infinite; }
-  .light-g { animation: blinkGold 1.2s infinite; }
+  .light-r { animation: blinkRed 1.4s infinite; }
+  .light-b { animation: blinkBlue 1.7s infinite; }
+  .light-g { animation: blinkGold 1.1s infinite; }
 `;
 document.head.appendChild(style);
 
 const container = document.createElement('div');
 container.id = 'ny-tree-container';
 container.innerHTML = `
-  <svg width="380" height="460" viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+  <svg width="420" height="500" viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#2ecc71"/>
@@ -60,12 +60,12 @@ container.innerHTML = `
     <!-- Верхний ярус -->
     <polygon points="150,45 85,155 215,155" fill="url(#treeGrad1)" stroke="#145a32" stroke-width="4" stroke-linejoin="round"/>
 
-    <!-- Гирлянды (линии) -->
-    <path d="M 105,135 Q 150,160 195,135" fill="none" stroke="#f1c40f" stroke-width="3" stroke-dasharray="6,4" opacity="0.8"/>
-    <path d="M 80,210 Q 150,245 220,210" fill="none" stroke="#f1c40f" stroke-width="3" stroke-dasharray="6,4" opacity="0.8"/>
-    <path d="M 60,285 Q 150,325 240,285" fill="none" stroke="#f1c40f" stroke-width="3" stroke-dasharray="6,4" opacity="0.8"/>
+    <!-- Гирлянды -->
+    <path d="M 105,135 Q 150,160 195,135" fill="none" stroke="#f1c40f" stroke-width="3" stroke-dasharray="6,4" opacity="0.9"/>
+    <path d="M 80,210 Q 150,245 220,210" fill="none" stroke="#f1c40f" stroke-width="3" stroke-dasharray="6,4" opacity="0.9"/>
+    <path d="M 60,285 Q 150,325 240,285" fill="none" stroke="#f1c40f" stroke-width="3" stroke-dasharray="6,4" opacity="0.9"/>
 
-    <!-- Ёлочные шары и огоньки -->
+    <!-- Огоньки и шары -->
     <circle cx="150" cy="95" r="6" fill="#e74c3c" class="light-r"/>
     <circle cx="120" cy="130" r="7" fill="#3498db" class="light-b"/>
     <circle cx="180" cy="130" r="7" fill="#f1c40f" class="light-g"/>
@@ -84,7 +84,7 @@ container.innerHTML = `
     <circle cx="155" cy="298" r="8" fill="#3498db" class="light-b"/>
     <circle cx="195" cy="295" r="8" fill="#9b59b6" class="light-r"/>
 
-    <!-- Звезда на макушке -->
+    <!-- Звезда -->
     <polygon class="ny-star" points="150,12 158,30 178,32 162,45 167,64 150,53 133,64 138,45 122,32 142,30" fill="#f1c40f" stroke="#d35400" stroke-width="2" stroke-linejoin="round"/>
   </svg>
 `;
